@@ -12,6 +12,7 @@
   const modal = document.querySelector('#game-preview');
   const guide = document.querySelector('#pickleball-guide');
   const basketball = document.querySelector('#basketball-guide');
+  const photo = document.querySelector('#photo-guide');
   const rules = document.querySelector('#basketball-rules');
   let selected = null;
   document.querySelectorAll('[data-game-preview]').forEach(button => button.addEventListener('click', () => {
@@ -21,7 +22,8 @@
     guide.hidden = !showCourt;
     basketball.hidden = button.dataset.gamePreview !== 'basketball';
     rules.hidden = basketball.hidden;
-    picture.hidden = showCourt || !basketball.hidden;
+    photo.hidden = button.dataset.gamePreview !== 'photo';
+    picture.hidden = showCourt || !basketball.hidden || !photo.hidden;
     if (showCourt) {
       guide.querySelector('input').checked = true;
     } else if (!picture.hidden) {
