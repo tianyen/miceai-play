@@ -57,7 +57,8 @@ async function check(browser, origin, file) {
   await page.keyboard.press('Escape');
   await page.locator('#game-more').click();
   await page.locator('[data-game-preview=race]').click();
-  assert(await page.locator('#game-preview-image').isVisible());
+  assert(await page.locator('#race-guide').isVisible());
+  assert(await guide.isHidden());
   assert.deepEqual(errors, []);
   await page.close();
   console.log(file, 'PASS six pointer positions, animated and reduced-motion draws, replay, interrupted spin, four widths and proposal');
