@@ -13,7 +13,7 @@
 
 ## 目前實際運作
 
-`proposal-config.js` 的 endpoint 為空。表單只在頁面記憶體整理資料，由使用者開啟郵件、確認並寄出至 `tianyen.inc@gmail.com`。複製／下載為郵件程式不可用時的備援。沒有自動寄信、AI 生成 PDF、CRM 建單、業務通知或成本估算服務；也不宣稱需求已收件。離開或切換語言會清除未寄出的表單，無瀏覽器個資持久儲存。
+`proposal-config.js` 的 endpoint 為空。表單只在頁面記憶體整理資料，由使用者開啟郵件、確認並寄出至 `service@tianyen.ai`。複製／下載為郵件程式不可用時的備援。沒有自動寄信、AI 生成 PDF、CRM 建單、業務通知或成本估算服務；也不宣稱需求已收件。離開或切換語言會清除未寄出的表單，無瀏覽器個資持久儲存。
 
 `proposal.js` 內含繁中／英文 UI；`index.html` 和 `app.js` 仍由 `scripts/build_english.py` 與 TSV 生成英文對應檔。更新文案時請同時更新翻譯。
 
