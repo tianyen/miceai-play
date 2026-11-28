@@ -56,7 +56,7 @@ async function check(browser, origin, file) {
   assert(await page.locator('#photo-guide').isVisible());
   await page.keyboard.press('Escape');
   await page.locator('#game-more').click();
-  await page.locator('[data-game-preview=darts]').click();
+  await page.locator('[data-game-preview=race]').click();
   assert(await page.locator('#game-preview-image').isVisible());
   assert.deepEqual(errors, []);
   await page.close();
