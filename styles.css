@@ -530,3 +530,45 @@ html[dir=rtl] .journey-map li:not(:last-child)::after { transform: translate(15%
   .wheel-ticket-icon { font-size: 20px; }
   .wheel-outcome { width: 100%; border-block: 0; border-inline-start: 1px dashed #ffffff4f; padding: 2px 4px; }
 }
+
+/* Both dartboards use the same physical axes, including on the RTL page. */
+.darts-workspace { background: radial-gradient(ellipse at 34% 35%,#374747,#24232e 77%); }
+.darts-display { container-type: inline-size; }
+.darts-stage {
+  display: grid; grid-template-columns: minmax(0,1.75fr) minmax(0,1fr); align-items: center;
+  gap: 4px; padding: clamp(6px,2cqi,15px); overflow: hidden; border-radius: 5px;
+  background: radial-gradient(ellipse at 35% 45%,#314f50,transparent 66%),
+    repeating-linear-gradient(135deg,transparent 0 32px,#ffffff05 33px 34px),#1c2730;
+}
+.darts-field,.darts-pad { position: relative; direction: ltr; aspect-ratio: 1; min-width: 0; overflow: hidden; }
+.darts-field { width: 100%; max-width: 330px; justify-self: center; }
+.darts-field canvas,.darts-pad canvas { display: block; width: 100%; height: 100%; }
+.darts-reticle { position: absolute; left: var(--dart-x); top: var(--dart-y); width: 10%; aspect-ratio: 1; transform: translate(-50%,-50%); border: 2px solid white; border-radius: 50%; box-shadow: 0 0 0 1px #211f34, inset 0 0 0 1px #211f34; pointer-events: none; }
+.darts-reticle::before,.darts-reticle::after { content: ""; position: absolute; background: #242236; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+.darts-reticle::before { width: 55%; height: 1px; }
+.darts-reticle::after { width: 1px; height: 55%; }
+.darts-hit { position: absolute; width: 1px; height: 1px; pointer-events: none; }
+.darts-hit::before { content: ""; position: absolute; width: 11px; height: 11px; border-radius: 50%; background: #372838; border: 2px solid #ffe7bd; transform: translate(-50%,-50%); }
+.darts-hit i { position: absolute; width: clamp(23px,8cqi,42px); height: 5px; top: -2.5px; left: 0; background: linear-gradient(#fff2d4,#b79c7d); transform-origin: left center; transform: rotate(-45deg); box-shadow: 0 1px 2px #1d1827; }
+.darts-hit i::after { content: ""; position: absolute; right: -2px; top: -6px; width: 45%; height: 17px; background: linear-gradient(#ffaf9a 0 48%,#bf565d 50%); clip-path: polygon(0 50%,63% 0,100% 0,80% 50%,100% 100%,64% 100%); }
+.darts-count,.darts-points,.darts-total b { font-variant-numeric: tabular-nums; }
+.darts-readout { display: grid; justify-items: start; align-content: center; gap: 3px; margin-inline-end: 5px; border-block: 1px solid #9aa7a44c; padding-block: clamp(9px,2.7cqi,18px); color: #e5e8e4; }
+.darts-kicker,.darts-total { font-size: clamp(.69rem,2.1cqi,.85rem); }
+.darts-points { color: var(--hit-accent,#b6d9ce); font-size: clamp(1.75rem,9.6cqi,3.7rem); line-height: 1.08; }
+.darts-ring { font-size: clamp(.8rem,3.2cqi,1.15rem); line-height: 1.25; overflow-wrap: anywhere; }
+.darts-bonus { font-size: .69rem; color: #f4d393; }
+.darts-total { display: inline-flex; gap: .5em; align-items: baseline; margin-top: 5px; color: #cfddd7; }
+.darts-total b { color: white; }
+.darts-phone { padding: 8px; }
+.darts-pad { width: 100%; touch-action: none; user-select: none; cursor: crosshair; background: #25353b; border-radius: 8px; }
+.darts-pad:focus-visible,.darts-throw:focus-visible { outline: 2px solid #91efd6; outline-offset: 2px; }
+.darts-pad .darts-reticle { border-width: 1.5px; }
+.darts-aim { margin: 5px 0; display: flex; gap: 4px; flex-wrap: wrap; align-items: baseline; justify-content: center; color: #d4cdd9; font-size: .69rem; }
+.darts-aim b { color: #c5efde; }
+.darts-throw { width: 100%; min-height: 44px; border: 0; border-radius: 9px; padding: 6px 8px; background: #b6e5ce; color: #152e25; font-family: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
+.darts-throw:disabled { background: #687873; color: #f2f7f5; cursor: wait; }
+.darts-notes { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 12px; margin-top: 8px; }
+.darts-notes p { font-size: .76rem; color: #d9cfe0; line-height: 1.45; margin: 2px 0; }
+@media(max-width:570px) {
+  .darts-phone { width: 142px; }
+}
