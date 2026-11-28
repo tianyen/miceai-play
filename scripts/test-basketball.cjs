@@ -19,7 +19,9 @@ async function checkLocale(browser, file, origin) {
     await page.setViewportSize({width,height:850});
     const phone = await guide.locator('.hoops-phone').boundingBox();
     const screen = await guide.locator('.hoops-monitor').boundingBox();
-    assert(phone.width < screen.width / 2 && phone.y >= screen.y + screen.height, file + ' screen/phone layout ' + width);
+    assert(screen.width > phone.width * 1.4, file + ' screen/phone sizes ' + width);
+    if (width <= 570) assert(phone.y >= screen.y + screen.height);
+    else assert(phone.y < screen.y + screen.height && screen.y < phone.y + phone.height);
     assert(await modal.evaluate(e => e.scrollWidth <= e.clientWidth + 1), file + ' modal overflow at ' + width);
     assert(await guide.locator('.hoops-touchpad').isVisible());
   }

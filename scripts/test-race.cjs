@@ -40,7 +40,7 @@ async function check(browser, base, file) {
     await tile.click();
     assert.equal((await state()).phase,'ready');
     // Advance each race in one evaluation so frame scheduling cannot change its finishing order.
-    for (const [numberOfTaps,place] of [[1,4],[19,3],[22,2],[36,1]]) {
+    for (const [numberOfTaps,place] of [[1,4],[16,3],[18,2],[36,1]]) {
       const initial = await state();
       assert.equal(initial.taps,0);
       assert(initial.racers.every(r=>r.meters===0 && r.finishSeconds===null));

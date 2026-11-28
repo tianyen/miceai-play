@@ -20,6 +20,9 @@
 
   const lanes = {left: -.77, center: 0, right: .77};
   const arrows = {left:'↖',center:'↑',right:'↗'};
+  const targets = ['left','right','center','right','left','center'];
+  const targetScore = guide.querySelector('.pb-mission b');
+  let targetHits, onTarget;
   const nearY = .86, farY = .13;
   const phases = {out: .74, in: .9, window: 3.6};
   let phase, elapsed, streak, lastShot, sourceX, receiveX, frame, previous, pointer;
@@ -97,6 +100,12 @@
     const near=project(receiveX,nearY);
     const edge=lastShot?lanes[lastShot]:.16;
     const far=project(edge,farY);
+    const target=project(lanes[targets[targetHits % targets.length]],farY);
+    path(ctx,[{x:target.x,y:target.y-13},{x:target.x+24,y:target.y},{x:target.x,y:target.y+13},{x:target.x-24,y:target.y},{x:target.x,y:target.y-13}],'#ffbd784d','#ffd8a1',3);
+    if(onTarget && phase==='out') {
+      const landed=project(lanes[lastShot],farY);
+      ellipse(ctx,landed.x,landed.y,24,12,'#ffe58e88');
+    }
     drawRoute();
     const glow=phase==='ready'||phase==='window'||phase==='miss';
     if(glow) {
@@ -118,6 +127,9 @@
     status.textContent=status.dataset[phase];
     padLabel.textContent=phase==='ready' ? padPrompt : status.dataset[phase==='miss'?'ready':phase];
     streakLabel.textContent=format.format(streak);
+    const target=targets[targetHits % targets.length];
+    targetScore.textContent=format.format(targetHits)+' · '+arrows[target];
+    targetScore.setAttribute('aria-label',format.format(targetHits)+' · '+direction.dataset[target]);
     direction.querySelector('i').textContent=arrows[lastShot]||'';
     direction.querySelector('span').textContent=direction.dataset[lastShot || 'none'];
   }
@@ -129,6 +141,7 @@
   function reset() {
     cancelAnimationFrame(frame);frame=previous=null;
     clearPointer();
+    targetHits=0;onTarget=false;
     phase='ready';elapsed=streak=sourceX=receiveX=0;lastShot=null;
     showState();render();
   }
@@ -157,6 +170,8 @@
   }
   function swing(shot) {
     if(!visible() || !['ready','window','miss'].includes(phase))return;
+    onTarget=shot===targets[targetHits % targets.length];
+    if(onTarget)targetHits++;
     sourceX=receiveX;lastShot=shot;streak++;phase='out';elapsed=0;previous=null;
     showState();render();schedule();
   }
@@ -195,7 +210,7 @@
   // Keep the existing race test hooks available when its gallery card is selected.
   const raceText=window.render_game_to_text, raceAdvance=window.advanceTime;
   window.render_game_to_text=()=>visible()?JSON.stringify({
-    phase,streak,direction:lastShot,axis:'left to right, near court at bottom',nearX:receiveX,
+    phase,streak,targetHits,target:targets[targetHits % targets.length],direction:lastShot,axis:'left to right, near court at bottom',nearX:receiveX,
     landingX:lastShot?lanes[lastShot]:null,secondsLeft:Math.max(0,(phases[phase]||0)-elapsed)
   }):raceText?.();
   window.advanceTime=ms=>{

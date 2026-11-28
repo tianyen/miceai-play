@@ -8,6 +8,7 @@
   const streak = find('[data-streak]');
   const feedback = find('.hoops-feedback');
   const pad = find('.hoops-touchpad');
+  const crosshair = find('.hoops-aim');
   const thumb = find('.hoops-thumb-ball');
   const powerMeter = find('.hoops-power b');
   const ball = find('.hoops-flight-ball');
@@ -27,6 +28,7 @@
   function resetDrag() {
     if (drag && pad.hasPointerCapture(drag.id)) pad.releasePointerCapture(drag.id);
     drag = null;
+    crosshair.hidden = true;
     thumb.style.removeProperty('transform');
     powerMeter.style.removeProperty('transform');
   }
@@ -67,7 +69,7 @@
     guide.removeAttribute('data-result');
   }
 
-  function settle(made, at) {
+  function settle(made, quality, at) {
     let points = 0;
     if (made) {
       consecutive = at - lastBasket < comboMs ? consecutive + 1 : 1;
@@ -78,7 +80,10 @@
     score.textContent = formatter.format(total);
     streak.textContent = formatter.format(consecutive);
     guide.dataset.result = made ? 'made' : 'miss';
-    feedback.replaceChildren(document.createTextNode((made ? feedback.dataset.made : feedback.dataset.miss) + ' '));
+    if(made && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      find('.hoops-net').animate([{scale:'1 1'},{scale:quality==='swish'?'1.15 1.38':'1.06 1.18'},{scale:'1 1'}],{duration:330});
+    }
+    feedback.replaceChildren(document.createTextNode(feedback.dataset[quality] + ' '));
     const award = document.createElement('bdi');
     award.dir = 'ltr';
     award.textContent = '+' + formatter.format(points);
@@ -96,6 +101,8 @@
     feedback.textContent = feedback.dataset.release;
     powerMeter.style.transform = 'scaleX(' + power + ')';
     const made = Math.abs(aim) <= 0.14 && power >= 0.32;
+    const swish = made && Math.abs(aim) <= .055 && power >= .58 && power <= .86;
+    const quality = swish ? 'swish' : made ? 'made' : power < .32 ? 'short' : 'miss';
     const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 760;
     const targetX = 53 + aim * 35;
     const targetY = power < 0.32 ? 66 : 43;
@@ -112,7 +119,7 @@
       ball.style.top = (88 + (targetY - 88) * t - 138 * t * (1 - t)) + '%';
       ball.style.transform = 'translate(-50%,-50%) scale(' + (1 - progress * 0.48) + ') rotate(' + (progress * 190) + 'deg)';
       if (!recorded && t >= 1) {
-        settle(made, now);
+        settle(made, quality, now);
         recorded = true;
       }
       if (progress < 1) frame = requestAnimationFrame(draw);
@@ -124,11 +131,15 @@
   pad.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0 || shotButton.disabled) return;
     drag = {id: event.pointerId, x: event.clientX, y: event.clientY};
+    crosshair.style.left = '53%';
+    crosshair.hidden = false;
     pad.setPointerCapture(event.pointerId);
   });
   pad.addEventListener('pointermove', event => {
     if (drag?.id !== event.pointerId) return;
     const dx = Math.max(-pad.clientWidth / 3, Math.min(pad.clientWidth / 3, event.clientX - drag.x));
+    const aim = Math.max(-1,Math.min(1,(drag.x-event.clientX)/(pad.clientWidth*.48)));
+    crosshair.style.left = (53 + aim*35) + '%';
     const dy = Math.min(pad.clientHeight * 0.43, Math.max(0, event.clientY - drag.y));
     powerMeter.style.transform = 'scaleX(' + Math.min(1, Math.max(0, event.clientY - drag.y) / (pad.clientHeight * 0.55)) + ')';
     thumb.style.transform = 'translate(calc(-50% + ' + dx + 'px), ' + dy + 'px)';

@@ -143,17 +143,58 @@
     return sheet;
   }
 
+  const collection = booth.querySelector('.booth-collection b');
+  const album = booth.querySelector('.booth-album');
+  const saved = new Map();
+  const numberFormat = new Intl.NumberFormat(document.documentElement.lang);
+  const slots = looks.map((input,index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label',input.getAttribute('aria-label'));
+    button.addEventListener('click', () => showCapture(index));
+    album.append(button);
+    return button;
+  });
+  function refreshAlbum() {
+    collection.textContent = numberFormat.format(saved.size) + ' / ' + numberFormat.format(looks.length);
+    slots.forEach((slot,index) => {
+      slot.disabled = !saved.has(index);
+      if(slot.disabled) {
+        slot.textContent = numberFormat.format(index+1);
+        slot.setAttribute('aria-pressed','false');
+      }
+    });
+  }
+  function showCapture(index) {
+    const sheet = saved.get(index);
+    if(!sheet) return;
+    print.getContext('2d').drawImage(sheet,0,0);
+    slots.forEach((slot,i) => slot.setAttribute('aria-pressed',String(i===index)));
+    const title=looks[index].getAttribute('aria-label');
+    print.setAttribute('aria-label',title + ' · ' + wallState.dataset.posted);
+    idle.hidden = true;
+    print.hidden = false;
+    wallState.textContent = wallState.dataset.posted;
+    announce(wallState.dataset.posted + ' · ' + title + ' · ' + collection.textContent,true);
+  }
+  refreshAlbum();
+
   shutter.addEventListener('click', () => {
     if (shutter.disabled) return;
     try {
       const sheet = composePhoto(serial + 1);
-      print.getContext('2d').drawImage(sheet, 0, 0);
+      const thumb=document.createElement('canvas');
+      thumb.width=thumb.height=80;
+      const x=document.documentElement.dir==='rtl'?24:456;
+      thumb.getContext('2d').drawImage(sheet,x,24,600,600,0,0,80,80);
+      const image=new Image();
+      image.alt='';
+      image.src=thumb.toDataURL('image/png');
+      saved.set(look,sheet);
+      slots[look].replaceChildren(image);
       serial++;
-      print.setAttribute('aria-label', label.textContent + ' · ' + wallState.dataset.posted);
-      idle.hidden = true;
-      print.hidden = false;
-      wallState.textContent = wallState.dataset.posted;
-      announce(wallState.dataset.posted + ' · ' + label.textContent + ' · ' + serial, true);
+      refreshAlbum();
+      showCapture(look);
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         print.animate([{opacity: .5}, {opacity: 1}], {duration: 220});
       }
@@ -165,6 +206,8 @@
   function clearBooth() {
     stopCamera();
     serial = 0;
+    saved.clear();
+    refreshAlbum();
     print.getContext('2d').clearRect(0, 0, print.width, print.height);
     print.hidden = true;
     print.removeAttribute('aria-label');

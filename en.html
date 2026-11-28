@@ -6,7 +6,7 @@
 <meta property="og:title" content="miceAI PLAY | Interactive Experiences Drive Sales"><meta property="og:description" content="Invite visitors to play at your booth, claim a voucher and try your product in store."><meta property="og:type" content="website">
 <link rel="alternate" hreflang="zh-Hant" href="index.html"><link rel="alternate" hreflang="en" href="en.html"><link rel="alternate" hreflang="ar" href="ar.html">
 <title>miceAI PLAY | Interactive Experiences Drive Sales</title>
-<link rel="stylesheet" href="styles.css?v=pickle-v2"><script src="en-app.js?v=showcase-v1" defer></script>
+<link rel="stylesheet" href="styles.css?v=studio-v1"><script src="en-app.js?v=showcase-v1" defer></script>
 <script src="proposal-config.js?v=sales-v1" defer></script><script src="proposal.js?v=sales-v1" defer></script>
 </head>
 <body>
@@ -77,13 +77,14 @@
 </main>
 <footer><a class="wordmark" href="#home">mice<span>AI</span><b>PLAY</b></a><p>© 2026 Tian Yen Interactive Co., Ltd.<br><small>AI-generated product and event concepts. Interactive demos use simulated content.</small></p><a href="https://www.tianyen.com/" target="_blank" rel="noopener noreferrer">Tian Yen Interactive <span aria-hidden="true">↗</span></a></footer>
 <dialog id="journey-dialog" aria-labelledby="journey-title"><div class="dialog-top"><span>miceAI PLAY / PRODUCT DEMO</span><button class="dialog-close" aria-label="Close the demo">Close</button></div><div class="journey-grid"><div class="journey-visual"><img id="journey-image" src="assets/airdrop-product.webp" alt="Digital drop product concept" width="1536" height="1024"><span>Product concept</span></div><div class="journey-copy"><p class="eyebrow" id="journey-step"></p><h2 id="journey-title"></h2><p id="journey-description"></p><div id="journey-detail"></div><button class="button" id="journey-next"></button><p class="demo-disclaimer">Browser-only demo. No valid passes or real bookings are created.</p><button id="journey-reset" class="plain-button">Start again</button></div></div></dialog>
-<dialog id="game-preview" aria-labelledby="game-preview-title"><div class="dialog-top"><span>miceAI PLAY / GAME PREVIEW</span><button class="dialog-close" id="game-preview-close" type="button" aria-label="Close game preview">Close</button></div><div class="game-preview-layout"><img id="game-preview-image" width="1024" height="1024" alt=""><section id="pickleball-guide" class="dual-screen-guide" aria-label="Two-screen pickleball demo" hidden>
+<dialog id="game-preview" aria-labelledby="game-preview-title"><div class="dialog-top"><h2 id="game-preview-title"></h2><button class="dialog-close" id="game-preview-close" type="button" aria-label="Close game preview">Close</button></div><div class="game-preview-layout"><img id="game-preview-image" width="1024" height="1024" alt=""><section id="pickleball-guide" class="dual-screen-guide" aria-label="Two-screen pickleball demo" hidden>
   <div class="booth-workspace pb-workspace">
     <div class="booth-display pb-display">
       <div class="booth-display-bar"><strong>Venue screen</strong><span class="pb-state" data-ready="Swipe to start" data-out="Over the net" data-in="Opponent returning" data-window="Swing now" data-miss="Missed! Swipe to start again">Swipe to start</span></div>
       <canvas class="pb-court" width="1200" height="600" role="img" aria-label="Your paddle is at the near end. The arrow points to where your shot lands."></canvas>
       <div class="pb-score" role="status" aria-atomic="true">
         <div><small>Rally count</small><strong class="pb-streak">0</strong></div>
+        <div class="pb-mission"><small>Targets hit</small><b>0</b></div>
         <div><small>Shot direction</small><b class="pb-direction" data-none="—" data-left="Left side" data-center="Down the middle" data-right="Right side"><i aria-hidden="true"></i><span>—</span></b></div>
       </div>
     </div>
@@ -99,30 +100,27 @@
       </div>
     </div>
   </div>
-  <p class="pb-hint" id="pb-hint">Wait for the ball to reach your end, then swipe. You can also tap a direction button on the phone.</p>
+  <p class="pb-hint" id="pb-hint">When the ball returns, swipe toward the diamond target or tap a direction on the phone.</p>
 </section>
-<section id="basketball-guide" class="hoops-guide" hidden aria-label="Two-screen basketball demo">
-  <div class="hoops-monitor">
+<section id="basketball-guide" class="dual-screen-guide hoops-guide" hidden aria-label="Two-screen basketball demo">
+  <div class="booth-workspace hoops-workspace"><div class="booth-display hoops-monitor">
     <div class="hoops-topline"><span class="hoops-live">Venue screen</span><span class="hoops-clock"><span>Time left</span> <b dir="ltr" data-clock>01:00</b></span></div>
     <div class="hoops-arena">
       <div class="hoops-board" aria-hidden="true"><i></i></div>
       <div class="hoops-net" aria-hidden="true"></div><i class="hoops-rim" aria-hidden="true"></i>
-      <div class="hoops-floor" aria-hidden="true"></div><i class="hoops-ball hoops-flight-ball" aria-hidden="true"></i>
+      <i class="hoops-aim" aria-hidden="true" hidden></i><div class="hoops-floor" aria-hidden="true"></div><i class="hoops-ball hoops-flight-ball" aria-hidden="true"></i>
       <div class="hoops-totals"><span>Total score</span><strong data-score>0</strong><small>Streak <b data-streak>0</b></small></div>
-      <div class="hoops-feedback" role="status" aria-atomic="true" data-release="Shot away" data-ready="Ready to shoot" data-made="Basket made" data-miss="Missed shot" data-end="Time is up">Ready to shoot</div>
+      <div class="hoops-feedback" role="status" aria-atomic="true" data-release="Shot away" data-ready="Ready to shoot" data-made="Basket made" data-swish="Swish!" data-miss="Missed shot" data-short="Too short" data-end="Time is up">Ready to shoot</div>
     </div>
   </div>
-  <div class="hoops-desk">
-    <div class="hoops-phone" role="group" aria-label="Virtual phone">
-      <i class="hoops-speaker" aria-hidden="true"></i><span class="hoops-phone-label">Virtual phone</span>
+    <div class="booth-phone hoops-phone" role="group" aria-label="Virtual phone">
+      <div class="booth-device-bar"><i aria-hidden="true"></i><span>Virtual phone</span></div>
       <div class="hoops-touchpad" aria-hidden="true"><i class="hoops-ball hoops-thumb-ball"></i><span>↓</span></div>
-      <div class="hoops-power" aria-hidden="true"><span>Power</span><i><b></b></i></div><i class="hoops-home" aria-hidden="true"></i>
-    </div>
-    <div class="hoops-controls">
-      <h3>Pull to shoot</h3><p>Hold the ball on the phone, pull down and release. Drag to either side to adjust your aim.</p>
+      <div class="hoops-power" aria-hidden="true"><span>Power</span><i><b></b></i></div>
       <div class="hoops-actions"><button type="button" data-shot>Show a scoring shot</button><button type="button" data-restart>Restart round</button></div>
     </div>
   </div>
+  <p class="play-tip">Pull the ball down. Aim at the rim and release in the gold power zone for a swish.</p>
 </section>
 <section id="photo-guide" class="dual-screen-guide" aria-label="Two-screen photo booth" hidden>
   <div class="booth-workspace">
@@ -132,6 +130,7 @@
         <div class="booth-idle"><div class="booth-samples" aria-hidden="true"><i></i><i></i><i></i></div><p>Press the phone shutter to put your portrait here</p></div>
         <canvas class="booth-print" width="1080" height="648" role="img" hidden></canvas>
       </div>
+      <div class="booth-collection"><span>Look collection <b dir="ltr">0 / 3</b></span><div class="booth-album" role="group" aria-label="Revisit your portraits"></div></div>
     </div>
     <div class="booth-phone" role="group" aria-label="Virtual phone">
       <div class="booth-device-bar"><i aria-hidden="true"></i><span>Virtual phone</span></div>
@@ -168,13 +167,13 @@
         <div class="wheel-ticket" role="status" aria-live="polite" aria-atomic="true">
           <span class="wheel-caption" data-label-idle="Draw result" data-label-won="Your prize">Draw result</span>
           <span class="wheel-ticket-icon" aria-hidden="true">✦</span>
-          <strong class="wheel-outcome" data-wait="Spin from the phone" data-spin="Revealing soon">Spin from the phone</strong>
+          <strong class="wheel-outcome" data-wait="Spin from the phone" data-spin="Revealing soon">Spin from the phone</strong><small class="wheel-verdict" data-match="You guessed it!" data-other="Your pick" hidden></small>
         </div>
       </div>
     </div>
     <div class="booth-phone wheel-phone" role="group" aria-label="Virtual phone">
       <div class="booth-device-bar"><i aria-hidden="true"></i><span>Virtual phone</span></div>
-      <div class="wheel-controller-art"><img src="assets/game-lucky-v2.webp" width="180" height="180" alt="" loading="lazy"></div>
+      <label class="wheel-pick">Guess the prize<select><option value="">Spin without a guess</option></select></label>
       <span class="wheel-phone-state" data-idle="Ready to spin" data-busy="Wheel spinning" data-done="Prize revealed">Ready to spin</span>
       <button class="wheel-trigger" type="button" data-start="Spin" data-again="Spin again">Spin</button>
     </div>
@@ -196,6 +195,7 @@
           <span class="darts-total">Total score <b>0</b></span>
         </div>
       </div>
+      <div class="darts-round"><span data-goal="Six darts to reach 150" data-won="150-point goal reached" data-end="Round complete">Six darts to reach 150</span><ol aria-label="Score per throw"></ol></div>
     </div>
     <div class="booth-phone darts-phone" role="group" aria-label="Virtual phone">
       <div class="booth-device-bar"><i aria-hidden="true"></i><span>Virtual phone</span></div>
@@ -211,7 +211,7 @@
 <section id="race-guide" class="dual-screen-guide" aria-label="Two-screen racing demo" hidden>
   <div class="booth-workspace race-workspace">
     <div class="booth-display race-display">
-      <div class="booth-display-bar"><strong>Venue screen</strong><span>100 m sprint</span></div>
+      <div class="booth-display-bar"><strong>Venue screen</strong><span class="race-zone" data-ready="100 m sprint" data-open="Tap for a turbo boost" data-hit="Turbo boost!">100 m sprint</span></div>
       <div class="race-track"><canvas width="1200" height="480" role="img" aria-label="Four racing lanes. Your car is mint-green No. 02."></canvas></div>
       <div class="race-scoreboard">
         <div class="race-standing" role="status" aria-atomic="true">
@@ -231,13 +231,13 @@
       </div>
     </div>
   </div>
-  <p class="race-hint" id="race-hint">Each tap adds speed. Ease off and your car slows down. You can also focus the boost button and tap the space bar.</p>
+  <p class="race-hint" id="race-hint">Tap or press Space to accelerate. Tap on each gold strip for an extra burst of speed.</p>
 </section>
-<div class="game-preview-copy"><p class="eyebrow">Game showcase</p><h2 id="game-preview-title"></h2><p id="game-preview-description"></p><p id="game-preview-use"></p><p class="hoops-rules" id="basketball-rules" hidden>Each round lasts 60 seconds. The first basket earns 1 point. Score again within 5 seconds for 2 points, then earn 3 for each further basket within 5 seconds of the last. A miss scores 0.</p><button class="button" id="game-preview-interest" type="button">Add this game to my proposal <span aria-hidden="true">↗</span></button></div></div></dialog><script src="game-gallery.js?v=pickle-v2" defer></script>
-<script src="basketball-showcase.js?v=hoops-v1" defer></script>
-<script src="photo-showcase.js?v=photo-v1" defer></script>
-<script src="wheel-showcase.js?v=wheel-v1" defer></script>
-<script src="darts-showcase.js?v=darts-v1" defer></script>
-<script src="race-showcase.js?v=race-v1" defer></script>
-<script src="pickleball-showcase.js?v=pickle-v2" defer></script>
+<div class="game-preview-copy"><details class="play-details"><summary>How to play and event ideas</summary><p id="game-preview-description"></p><p id="game-preview-use"></p><p class="hoops-rules" id="basketball-rules" hidden>Each round lasts 60 seconds. The first basket earns 1 point. Score again within 5 seconds for 2 points, then earn 3 for each further basket within 5 seconds of the last. A miss scores 0.</p></details><button class="button" id="game-preview-interest" type="button">Add this game to my proposal <span aria-hidden="true">↗</span></button></div></div></dialog><script src="game-gallery.js?v=studio-v1" defer></script>
+<script src="basketball-showcase.js?v=studio-v1" defer></script>
+<script src="photo-showcase.js?v=studio-v1" defer></script>
+<script src="wheel-showcase.js?v=studio-v1" defer></script>
+<script src="darts-showcase.js?v=studio-v1" defer></script>
+<script src="race-showcase.js?v=studio-v1" defer></script>
+<script src="pickleball-showcase.js?v=studio-v1" defer></script>
 </body></html>

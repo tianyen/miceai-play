@@ -104,7 +104,17 @@
     if (pointer !== null && pad.hasPointerCapture(pointer)) pad.releasePointerCapture(pointer);
     pointer = null;
   }
+  const round = guide.querySelector('.darts-round');
+  const goalLabel = round.querySelector('span');
+  const attempts = Array.from({length:maxThrows}, () => {
+    const cell=document.createElement('li');
+    round.querySelector('ol').append(cell);
+    return cell;
+  });
   function reset() {
+    for(const cell of attempts) { cell.textContent='·'; cell.classList.remove('scored'); }
+    goalLabel.textContent=goalLabel.dataset.goal;
+    round.dataset.won='false';
     clearTimeout(unlockTimer);
     if (flight) flight.cancel();
     flight = null;
@@ -171,6 +181,11 @@
       const bonus = streak >= 3 ? 10 : 0;
       const score = ring.value + bonus;
       sum += score;
+      attempts[shots-1].textContent=format.format(score);
+      attempts[shots-1].classList.add('scored');
+      round.dataset.won=String(sum>=150);
+      if(sum>=150) goalLabel.textContent=goalLabel.dataset.won;
+      else if(shots===maxThrows) goalLabel.textContent=goalLabel.dataset.end;
       guide.dataset.state = shots === maxThrows ? 'complete' : 'landed';
       guide.style.setProperty('--hit-accent',ring.color);
       count.textContent = format.format(shots) + ' / ' + format.format(maxThrows);
