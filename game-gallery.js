@@ -27,9 +27,7 @@
     Object.values(showcases).forEach(panel => { panel.hidden = panel !== showcase; });
     rules.hidden = showcase !== showcases.basketball;
     picture.hidden = Boolean(showcase);
-    if (showcase === showcases.pickleball) {
-      showcase.querySelector('input').checked = true;
-    } else if (!showcase) {
+    if (!showcase) {
       picture.src = button.querySelector('img').getAttribute('src');
       picture.alt = button.dataset.title;
     }
