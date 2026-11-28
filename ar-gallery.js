@@ -14,7 +14,8 @@
     pickleball: document.querySelector('#pickleball-guide'),
     basketball: document.querySelector('#basketball-guide'),
     photo: document.querySelector('#photo-guide'),
-    lucky: document.querySelector('#wheel-guide')
+    lucky: document.querySelector('#wheel-guide'),
+    darts: document.querySelector('#darts-guide')
   };
   const rules = document.querySelector('#basketball-rules');
   let selected = null;
