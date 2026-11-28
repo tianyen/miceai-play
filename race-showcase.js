@@ -38,6 +38,14 @@
   ctx.scale(scale,scale);
   let racers, phase, elapsed, extraSpeed, taps, rank, frame, lastFrame;
 
+  const turboZones = [36,72];
+  const turboWidth = 9;
+  const zoneLabel = guide.querySelector('.race-zone');
+  let usedZones, turboUntil;
+  function currentZone() {
+    const p=racers[playerLane].position;
+    return turboZones.findIndex(start=>p>=start && p<start+turboWidth);
+  }
   function paintTrack(g) {
     g.fillStyle = '#27273a';
     g.fillRect(0,0,800,320);
@@ -64,6 +72,18 @@
       g.beginPath();
       g.moveTo(gridX-24,y-23); g.lineTo(gridX,y-23);
       g.lineTo(gridX,y+23); g.lineTo(gridX-24,y+23); g.stroke();
+    }
+    for(const start of turboZones) {
+      const x=gridX+(finishX-gridX)*start/trackLength;
+      const y=laneY(playerLane);
+      g.fillStyle='#ffd67f50';
+      g.fillRect(x,y-30,(finishX-gridX)*turboWidth/trackLength,60);
+      g.fillStyle='#ffe2a6';
+      for(let i=0;i<3;i++) {
+        const t=x+7+i*13;
+        g.beginPath(); g.moveTo(t,y-10); g.lineTo(t+7,y); g.lineTo(t,y+10);
+        g.lineTo(t+4,y+10); g.lineTo(t+11,y); g.lineTo(t+4,y-10); g.fill();
+      }
     }
     for (const y of [5,303]) {
       g.fillStyle = '#b3a4cd'; g.fillRect(0,y,800,9);
@@ -128,6 +148,13 @@
     if (standing.textContent !== shown) standing.textContent = shown;
     const covered = meters.format(Math.min(trackLength,Math.floor(racers[playerLane].position)));
     if (distance.textContent !== covered) distance.textContent = covered;
+    const zone=currentZone();
+    const key=phase==='racing' && elapsed<turboUntil ? 'hit' :
+      phase==='racing' && zone>=0 && !usedZones.has(zone) ? 'open' : 'ready';
+    if(zoneLabel.textContent!==zoneLabel.dataset[key]) {
+      zoneLabel.textContent=zoneLabel.dataset[key];
+      zoneLabel.dataset.active=String(key!=='ready');
+    }
     meter.style.transform = 'scaleX(' + extraSpeed/maxBoost + ')';
   }
 
@@ -136,6 +163,7 @@
     frame = lastFrame = null;
     racers = drivers.map(() => ({position:0, finishAt:null}));
     phase = guide.dataset.phase = 'ready';
+    usedZones = new Set(); turboUntil=0;
     elapsed = extraSpeed = taps = 0;
     rank = 1;
     caption.textContent = caption.dataset.live;
@@ -196,7 +224,11 @@
       buttonText.textContent = boost.dataset.boost;
     }
     taps++;
-    extraSpeed = Math.min(maxBoost,extraSpeed+1.8);
+    const zone=currentZone();
+    const gained = zone>=0 && !usedZones.has(zone);
+    if(gained) { usedZones.add(zone); turboUntil=elapsed+1.1; }
+    const limit=elapsed<turboUntil ? maxBoost+3 : maxBoost;
+    extraSpeed = Math.min(limit,extraSpeed+1.8+(gained?3:0));
     render();
     schedule();
   });
@@ -212,7 +244,7 @@
   });
   window.render_game_to_text = () => JSON.stringify({
     phase, trackMeters:trackLength, axis:'meters from start, increasing toward finish on the right',
-    playerLane:playerLane+1, rank:phase==='ready'?null:rank, taps, boost:extraSpeed,
+    turboZonesHit:usedZones.size, playerLane:playerLane+1, rank:phase==='ready'?null:rank, taps, boost:extraSpeed,
     racers:racers.map((r,i)=>({lane:i+1,meters:Math.min(trackLength,r.position),finishSeconds:r.finishAt}))
   });
   window.advanceTime = ms => {

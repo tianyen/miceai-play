@@ -9,6 +9,9 @@
   const icon = guide.querySelector('.wheel-ticket-icon');
   const outcome = guide.querySelector('.wheel-outcome');
   const dialog = document.querySelector('#game-preview');
+  const pick = guide.querySelector('.wheel-pick select');
+  const verdict = guide.querySelector('.wheel-verdict');
+  prizes.forEach((prize,index) => pick.add(new Option(prize.querySelector('.wheel-name').textContent,String(index))));
   const colors = ['#f5cb88', '#acdbcb', '#c4b1e6', '#ffaeb6', '#98cde7', '#edb7db'];
   const slice = 360 / prizes.length;
   const stops = prizes.map((prize, index) => {
@@ -27,6 +30,9 @@
   function reset() {
     if (animation) animation.cancel();
     animation = null;
+    pick.value = '';
+    pick.disabled = false;
+    verdict.hidden = true;
     restingAngle = 0;
     disc.style.transform = 'rotate(0deg)';
     guide.dataset.state = 'idle';
@@ -41,6 +47,9 @@
 
   trigger.addEventListener('click', () => {
     if (animation || guide.hidden || !dialog.open) return;
+    const guess = pick.value;
+    pick.disabled = true;
+    verdict.hidden = true;
     const index = Math.floor(Math.random() * prizes.length);
     // Each wedge is centred on a multiple of slice degrees, with the pointer at twelve.
     const target = (360 - index * slice) % 360;
@@ -70,6 +79,12 @@
       icon.textContent = prizes[index].querySelector('.wheel-symbol').textContent;
       outcome.textContent = prizes[index].querySelector('.wheel-name').textContent;
       phoneState.textContent = phoneState.dataset.done;
+      if (guess !== '') {
+        verdict.textContent = Number(guess)===index ? verdict.dataset.match :
+          verdict.dataset.other + ' · ' + pick.selectedOptions[0].textContent;
+        verdict.hidden = false;
+      }
+      pick.disabled = false;
       trigger.textContent = trigger.dataset.again;
       trigger.disabled = false;
     };

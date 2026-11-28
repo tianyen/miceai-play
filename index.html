@@ -6,7 +6,7 @@
 <meta property="og:title" content="miceAI PLAY｜互動體驗 驅動銷售"><meta property="og:description" content="讓觀眾在展位玩一局、領一張券，再到門市試用你的產品。"><meta property="og:type" content="website">
 <link rel="alternate" hreflang="zh-Hant" href="index.html"><link rel="alternate" hreflang="en" href="en.html"><link rel="alternate" hreflang="ar" href="ar.html">
 <title>miceAI PLAY｜互動體驗 驅動銷售</title>
-<link rel="stylesheet" href="styles.css?v=pickle-v2"><script src="app.js?v=showcase-v1" defer></script>
+<link rel="stylesheet" href="styles.css?v=studio-v1"><script src="app.js?v=showcase-v1" defer></script>
 <script src="proposal-config.js?v=sales-v1" defer></script><script src="proposal.js?v=sales-v1" defer></script>
 </head>
 <body>
@@ -77,13 +77,14 @@
 </main>
 <footer><a class="wordmark" href="#home">mice<span>AI</span><b>PLAY</b></a><p>© 2026 天衍互動股份有限公司<br><small>產品與活動圖為 AI 概念示意；展示流程使用模擬內容。</small></p><a href="https://www.tianyen.com/" target="_blank" rel="noopener noreferrer">天衍互動 <span aria-hidden="true">↗</span></a></footer>
 <dialog id="journey-dialog" aria-labelledby="journey-title"><div class="dialog-top"><span>miceAI PLAY / PRODUCT DEMO</span><button class="dialog-close" aria-label="關閉流程示範">關閉</button></div><div class="journey-grid"><div class="journey-visual"><img id="journey-image" src="assets/airdrop-product.webp" alt="數位空投產品示意" width="1536" height="1024"><span>產品概念示意</span></div><div class="journey-copy"><p class="eyebrow" id="journey-step"></p><h2 id="journey-title"></h2><p id="journey-description"></p><div id="journey-detail"></div><button class="button" id="journey-next"></button><p class="demo-disclaimer">此為單機示範，不發送正式票券、不建立真實預約。</p><button id="journey-reset" class="plain-button">重新體驗</button></div></div></dialog>
-<dialog id="game-preview" aria-labelledby="game-preview-title"><div class="dialog-top"><span>miceAI PLAY / GAME PREVIEW</span><button class="dialog-close" id="game-preview-close" type="button" aria-label="關閉遊戲預覽">關閉</button></div><div class="game-preview-layout"><img id="game-preview-image" width="1024" height="1024" alt=""><section id="pickleball-guide" class="dual-screen-guide" aria-label="雙螢幕匹克球展示" hidden>
+<dialog id="game-preview" aria-labelledby="game-preview-title"><div class="dialog-top"><h2 id="game-preview-title"></h2><button class="dialog-close" id="game-preview-close" type="button" aria-label="關閉遊戲預覽">關閉</button></div><div class="game-preview-layout"><img id="game-preview-image" width="1024" height="1024" alt=""><section id="pickleball-guide" class="dual-screen-guide" aria-label="雙螢幕匹克球展示" hidden>
   <div class="booth-workspace pb-workspace">
     <div class="booth-display pb-display">
       <div class="booth-display-bar"><strong>現場大螢幕</strong><span class="pb-state" data-ready="滑動開球" data-out="回球過網" data-in="對手回擊" data-window="現在揮拍" data-miss="漏接了，再滑一次開球">滑動開球</span></div>
       <canvas class="pb-court" width="1200" height="600" role="img" aria-label="球場近端是你的球拍，箭頭指向這一拍的落點"></canvas>
       <div class="pb-score" role="status" aria-atomic="true">
         <div><small>連擊次數</small><strong class="pb-streak">0</strong></div>
+        <div class="pb-mission"><small>靶區命中</small><b>0</b></div>
         <div><small>回球方向</small><b class="pb-direction" data-none="—" data-left="左路" data-center="中路" data-right="右路"><i aria-hidden="true"></i><span>—</span></b></div>
       </div>
     </div>
@@ -99,30 +100,27 @@
       </div>
     </div>
   </div>
-  <p class="pb-hint" id="pb-hint">等球回到近端，再滑動揮拍。也可以點選手機上的方向按鈕。</p>
+  <p class="pb-hint" id="pb-hint">等球回到近端，朝菱形靶區滑動，或點手機上的方向鍵。</p>
 </section>
-<section id="basketball-guide" class="hoops-guide" hidden aria-label="雙螢幕投籃展示">
-  <div class="hoops-monitor">
+<section id="basketball-guide" class="dual-screen-guide hoops-guide" hidden aria-label="雙螢幕投籃展示">
+  <div class="booth-workspace hoops-workspace"><div class="booth-display hoops-monitor">
     <div class="hoops-topline"><span class="hoops-live">現場大螢幕</span><span class="hoops-clock"><span>倒數</span> <b dir="ltr" data-clock>01:00</b></span></div>
     <div class="hoops-arena">
       <div class="hoops-board" aria-hidden="true"><i></i></div>
       <div class="hoops-net" aria-hidden="true"></div><i class="hoops-rim" aria-hidden="true"></i>
-      <div class="hoops-floor" aria-hidden="true"></div><i class="hoops-ball hoops-flight-ball" aria-hidden="true"></i>
+      <i class="hoops-aim" aria-hidden="true" hidden></i><div class="hoops-floor" aria-hidden="true"></div><i class="hoops-ball hoops-flight-ball" aria-hidden="true"></i>
       <div class="hoops-totals"><span>總分</span><strong data-score>0</strong><small>連中 <b data-streak>0</b></small></div>
-      <div class="hoops-feedback" role="status" aria-atomic="true" data-release="已出手" data-ready="等你出手" data-made="進球" data-miss="沒進" data-end="時間到">等你出手</div>
+      <div class="hoops-feedback" role="status" aria-atomic="true" data-release="已出手" data-ready="等你出手" data-made="進球" data-swish="空心入網" data-miss="沒進" data-short="力道不足" data-end="時間到">等你出手</div>
     </div>
   </div>
-  <div class="hoops-desk">
-    <div class="hoops-phone" role="group" aria-label="虛擬手機">
-      <i class="hoops-speaker" aria-hidden="true"></i><span class="hoops-phone-label">虛擬手機</span>
+    <div class="booth-phone hoops-phone" role="group" aria-label="虛擬手機">
+      <div class="booth-device-bar"><i aria-hidden="true"></i><span>虛擬手機</span></div>
       <div class="hoops-touchpad" aria-hidden="true"><i class="hoops-ball hoops-thumb-ball"></i><span>↓</span></div>
-      <div class="hoops-power" aria-hidden="true"><span>力道</span><i><b></b></i></div><i class="hoops-home" aria-hidden="true"></i>
-    </div>
-    <div class="hoops-controls">
-      <h3>拉球出手</h3><p>按住手機裡的球，往下拉再放手。左右調整瞄準方向。</p>
+      <div class="hoops-power" aria-hidden="true"><span>力道</span><i><b></b></i></div>
       <div class="hoops-actions"><button type="button" data-shot>示範進球</button><button type="button" data-restart>重新開局</button></div>
     </div>
   </div>
+  <p class="play-tip">向下拉球，力道落在金色區間時對準籃框放手，挑戰空心入網。</p>
 </section>
 <section id="photo-guide" class="dual-screen-guide" aria-label="雙螢幕美拍展示" hidden>
   <div class="booth-workspace">
@@ -132,6 +130,7 @@
         <div class="booth-idle"><div class="booth-samples" aria-hidden="true"><i></i><i></i><i></i></div><p>按下手機快門，照片就會出現在這裡</p></div>
         <canvas class="booth-print" width="1080" height="648" role="img" hidden></canvas>
       </div>
+      <div class="booth-collection"><span>造型收藏 <b dir="ltr">0 / 3</b></span><div class="booth-album" role="group" aria-label="回看造型照"></div></div>
     </div>
     <div class="booth-phone" role="group" aria-label="虛擬手機">
       <div class="booth-device-bar"><i aria-hidden="true"></i><span>虛擬手機</span></div>
@@ -168,13 +167,13 @@
         <div class="wheel-ticket" role="status" aria-live="polite" aria-atomic="true">
           <span class="wheel-caption" data-label-idle="抽獎結果" data-label-won="你抽到了">抽獎結果</span>
           <span class="wheel-ticket-icon" aria-hidden="true">✦</span>
-          <strong class="wheel-outcome" data-wait="按手機開始" data-spin="即將揭曉">按手機開始</strong>
+          <strong class="wheel-outcome" data-wait="按手機開始" data-spin="即將揭曉">按手機開始</strong><small class="wheel-verdict" data-match="猜中了！" data-other="你的預測" hidden></small>
         </div>
       </div>
     </div>
     <div class="booth-phone wheel-phone" role="group" aria-label="虛擬手機">
       <div class="booth-device-bar"><i aria-hidden="true"></i><span>虛擬手機</span></div>
-      <div class="wheel-controller-art"><img src="assets/game-lucky-v2.webp" width="180" height="180" alt="" loading="lazy"></div>
+      <label class="wheel-pick">預測獎品<select><option value="">直接開轉</option></select></label>
       <span class="wheel-phone-state" data-idle="等待抽獎" data-busy="轉盤轉動中" data-done="本輪已開獎">等待抽獎</span>
       <button class="wheel-trigger" type="button" data-start="抽獎" data-again="再抽一次">抽獎</button>
     </div>
@@ -196,6 +195,7 @@
           <span class="darts-total">總分 <b>0</b></span>
         </div>
       </div>
+      <div class="darts-round"><span data-goal="六鏢挑戰 150 分" data-won="達成 150 分" data-end="本輪結束">六鏢挑戰 150 分</span><ol aria-label="每鏢紀錄"></ol></div>
     </div>
     <div class="booth-phone darts-phone" role="group" aria-label="虛擬手機">
       <div class="booth-device-bar"><i aria-hidden="true"></i><span>虛擬手機</span></div>
@@ -211,7 +211,7 @@
 <section id="race-guide" class="dual-screen-guide" aria-label="雙螢幕競速展示" hidden>
   <div class="booth-workspace race-workspace">
     <div class="booth-display race-display">
-      <div class="booth-display-bar"><strong>現場大螢幕</strong><span>百米衝刺</span></div>
+      <div class="booth-display-bar"><strong>現場大螢幕</strong><span class="race-zone" data-ready="百米衝刺" data-open="現在衝刺" data-hit="衝刺加速！">百米衝刺</span></div>
       <div class="race-track"><canvas width="1200" height="480" role="img" aria-label="四線賽道，薄荷綠的 02 號是你的賽車"></canvas></div>
       <div class="race-scoreboard">
         <div class="race-standing" role="status" aria-atomic="true">
@@ -231,13 +231,13 @@
       </div>
     </div>
   </div>
-  <p class="race-hint" id="race-hint">每點一下就加速，停下來會逐漸減速。也可以在加速鍵上連按空白鍵。</p>
+  <p class="race-hint" id="race-hint">連點或按空白鍵加速。在兩段金色路面點按，可各獲得一次額外加速。</p>
 </section>
-<div class="game-preview-copy"><p class="eyebrow">遊戲體驗展示</p><h2 id="game-preview-title"></h2><p id="game-preview-description"></p><p id="game-preview-use"></p><p class="hoops-rules" id="basketball-rules" hidden>每局 60 秒。首球命中得 1 分，5 秒內再進得 2 分，之後每次在 5 秒內接續命中都得 3 分。投失得 0 分。</p><button class="button" id="game-preview-interest" type="button">把這款加入我的提案 <span aria-hidden="true">↗</span></button></div></div></dialog><script src="game-gallery.js?v=pickle-v2" defer></script>
-<script src="basketball-showcase.js?v=hoops-v1" defer></script>
-<script src="photo-showcase.js?v=photo-v1" defer></script>
-<script src="wheel-showcase.js?v=wheel-v1" defer></script>
-<script src="darts-showcase.js?v=darts-v1" defer></script>
-<script src="race-showcase.js?v=race-v1" defer></script>
-<script src="pickleball-showcase.js?v=pickle-v2" defer></script>
+<div class="game-preview-copy"><details class="play-details"><summary>玩法與活動應用</summary><p id="game-preview-description"></p><p id="game-preview-use"></p><p class="hoops-rules" id="basketball-rules" hidden>每局 60 秒。首球命中得 1 分，5 秒內再進得 2 分，之後每次在 5 秒內接續命中都得 3 分。投失得 0 分。</p></details><button class="button" id="game-preview-interest" type="button">把這款加入我的提案 <span aria-hidden="true">↗</span></button></div></div></dialog><script src="game-gallery.js?v=studio-v1" defer></script>
+<script src="basketball-showcase.js?v=studio-v1" defer></script>
+<script src="photo-showcase.js?v=studio-v1" defer></script>
+<script src="wheel-showcase.js?v=studio-v1" defer></script>
+<script src="darts-showcase.js?v=studio-v1" defer></script>
+<script src="race-showcase.js?v=studio-v1" defer></script>
+<script src="pickleball-showcase.js?v=studio-v1" defer></script>
 </body></html>

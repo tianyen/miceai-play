@@ -34,7 +34,9 @@
     document.querySelector('#game-preview-title').textContent = button.dataset.title;
     document.querySelector('#game-preview-description').textContent = button.dataset.description;
     document.querySelector('#game-preview-use').textContent = button.dataset.use;
+    modal.querySelector('.play-details').open = false;
     modal.showModal();
+    modal.scrollTop = 0;
     document.body.classList.add('dialog-open');
   }));
   document.querySelector('#game-preview-close').addEventListener('click', () => modal.close());
