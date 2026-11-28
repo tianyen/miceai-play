@@ -10,12 +10,20 @@
     more.textContent = open ? (en ? 'Show fewer games −' : '收合更多遊戲 −') : (en ? 'Want more? Explore more games ＋' : '想看更多，點開會展開 ＋');
   });
   const modal = document.querySelector('#game-preview');
+  const guide = document.querySelector('#pickleball-guide');
   let selected = null;
   document.querySelectorAll('[data-game-preview]').forEach(button => button.addEventListener('click', () => {
     selected = button;
     const picture = document.querySelector('#game-preview-image');
-    picture.src = button.querySelector('img').getAttribute('src');
-    picture.alt = button.dataset.title;
+    const showCourt = button.dataset.gamePreview === 'pickleball';
+    guide.hidden = !showCourt;
+    picture.hidden = showCourt;
+    if (showCourt) {
+      guide.querySelector('input').checked = true;
+    } else {
+      picture.src = button.querySelector('img').getAttribute('src');
+      picture.alt = button.dataset.title;
+    }
     document.querySelector('#game-preview-title').textContent = button.dataset.title;
     document.querySelector('#game-preview-description').textContent = button.dataset.description;
     document.querySelector('#game-preview-use').textContent = button.dataset.use;
@@ -23,7 +31,7 @@
     document.body.classList.add('dialog-open');
   }));
   document.querySelector('#game-preview-close').addEventListener('click', () => modal.close());
-  modal.addEventListener('close', () => {document.body.classList.remove('dialog-open');selected?.focus({preventScroll:true});});
+  modal.addEventListener('close', () => document.body.classList.remove('dialog-open'));
   modal.addEventListener('click', e => {if(e.target!==modal)return;const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();});
   document.querySelector('#game-preview-interest').addEventListener('click', () => {
     document.dispatchEvent(new CustomEvent('proposal-interest', {detail:{note:selected.dataset.title}}));
