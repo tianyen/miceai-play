@@ -287,3 +287,110 @@ html[dir=rtl] .journey-map li:not(:last-child)::after { transform: translate(15%
 @media (prefers-reduced-motion: reduce) {
   .court-ball { transition: none; }
 }
+
+/* Basketball pairs the venue display with a smaller touch controller. */
+#game-preview:has(#basketball-guide:not([hidden])) { max-width: 1070px; }
+.game-preview-layout:has(#basketball-guide:not([hidden])) {
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+}
+.hoops-guide {
+  min-width: 0;
+  margin: clamp(12px, 2vw, 24px);
+  color: #fcf5ef;
+}
+.hoops-monitor {
+  position: relative;
+  padding: 7px;
+  border: 1px solid #766883;
+  border-radius: 13px;
+  background: linear-gradient(155deg, #484454, #14121b 60%, #302a3a);
+  box-shadow: 0 8px 16px #08060c66;
+}
+.hoops-monitor::after {
+  content: "";
+  position: absolute;
+  top: 100%; left: 35%;
+  width: 30%; height: 10px;
+  background: linear-gradient(90deg,#302d3a,#514a5c,#302d3a);
+  clip-path: polygon(30% 0,70% 0,74% 70%,100% 85%,100% 100%,0 100%,0 85%,26% 70%);
+}
+.hoops-topline { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-radius: 7px 7px 0 0; background: #101524; font-size: .78rem; }
+.hoops-live { display: inline-flex; align-items: center; gap: .55em; color: #dff8f2; font-weight: 700; }
+.hoops-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #7af0ce; }
+.hoops-clock { display: flex; align-items: center; gap: .5em; color: #c4d3de; }
+.hoops-clock b { color: #fff; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.hoops-arena {
+  position: relative; isolation: isolate; width: 100%; aspect-ratio: 2.45; min-height: 123px; overflow: hidden;
+  border-radius: 0 0 6px 6px;
+  background: radial-gradient(ellipse at 53% 20%, #4f586e 0%, transparent 51%),
+    repeating-linear-gradient(5deg, transparent 0 10px, #ffffff08 11px 12px),
+    linear-gradient(115deg,#14212f,#293947 57%,#171a2e);
+}
+.hoops-floor {
+  position: absolute; z-index: -1; bottom: 0; width: 100%; height: 34%; overflow: hidden;
+  background: repeating-linear-gradient(178deg,transparent 0 9px,#ecc18320 10px 11px),
+    linear-gradient(176deg,#835a44,#bd855b 65%,#b37450);
+  border-top: 2px solid #ffc78e;
+}
+.hoops-floor::before { content: ""; position: absolute; left: 34%; width: 37%; height: 150%; top: -36%; border: 2px solid #fbe3c0; border-radius: 0 0 50% 50%; transform: perspective(72px) rotateX(48deg); }
+.hoops-board {
+  position: absolute; left: 53%; top: 10%; width: 26%; height: 35%;
+  transform: translateX(-50%); border: 3px solid #e8e6ed; border-bottom-color: #c1b8cb; border-radius: 4px;
+  background: linear-gradient(140deg,#bfd6e24d,#3744569c 64%);
+  box-shadow: 0 5px 6px #07091059;
+}
+.hoops-board i { position: absolute; box-sizing: border-box; left: 30%; bottom: 1%; width: 40%; height: 45%; border: 2px solid #f0ece2; }
+.hoops-rim { position: absolute; z-index: 2; left: 53%; top: 43%; width: 14%; height: 5%; transform: translate(-50%,-50%); border: 3px solid #ff885a; border-bottom-color: #fe6538; border-radius: 50%; }
+.hoops-net { position: absolute; left: 53%; top: 43%; width: 13%; height: 17%; transform: translateX(-50%); clip-path: polygon(0 0,100% 0,77% 100%,23% 100%);
+  background: repeating-linear-gradient(58deg,transparent 0 6px,#f5e5d3ce 6px 8px),repeating-linear-gradient(-58deg,transparent 0 6px,#f5e5d3ce 6px 8px); }
+.hoops-totals { position: absolute; inset-inline-start: 3%; top: 8%; display: grid; gap: 1px; font-size: .75rem; color: #e4eaee; }
+.hoops-totals strong { font-size: clamp(1.7rem, 4vw, 3rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.hoops-totals small { font-size: .7rem; }
+.hoops-feedback { position: absolute; bottom: 6%; inset-inline-end: 3%; padding: 3px 10px; border-radius: 4px; background: #262632ed; color: white; font-size: .78rem; font-weight: 700; }
+.hoops-guide[data-result=made] .hoops-feedback { color: #26342d; background: #aff3cd; }
+.hoops-guide[data-result=miss] .hoops-feedback { color: #422516; background: #ffd1b2; }
+.hoops-ball {
+  width: 28px; aspect-ratio: 1; border-radius: 50%; border: 1px solid #612d17;
+  background: radial-gradient(ellipse at -11% 30%,transparent 45%,#77401e 47% 50%,transparent 52%),
+    radial-gradient(ellipse at 112% 68%,transparent 42%,#77401e 44% 48%,transparent 50%),
+    linear-gradient(42deg,transparent 47%,#71391f 48% 51%,transparent 52%),
+    radial-gradient(circle at 28% 22%,#ffcb8e,#fc8744 50%,#b64c22);
+  box-shadow: 1px 3px 5px #100b164f;
+}
+.hoops-flight-ball { position: absolute; z-index: 1; visibility: hidden; width: 11%; pointer-events: none; }
+.hoops-desk { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: clamp(12px,3vw,28px); margin: 17px 4px 0; }
+.hoops-phone {
+  position: relative; width: clamp(84px,9vw,109px); aspect-ratio: .61; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: 5px; border: 3px solid #71697a; border-radius: 19px; color: #eaf5fa;
+  background: radial-gradient(ellipse at center,#3d4b60,#172131 75%); box-shadow: inset 0 0 0 2px #10141d, 0 5px 10px #08070c5e;
+}
+.hoops-speaker,.hoops-home { display: block; width: 33%; height: 4px; border-radius: 8px; background: #0e111b; }
+.hoops-home { height: 2px; background: #c4bdc9; margin-bottom: 2px; }
+.hoops-phone-label { font-size: .62rem; font-weight: 700; text-align: center; line-height: 1.25; }
+.hoops-touchpad { position: relative; width: 100%; height: 63%; touch-action: none; user-select: none; cursor: grab; }
+.hoops-touchpad:active { cursor: grabbing; }
+.hoops-thumb-ball { position: absolute; left: 50%; top: 6%; width: 37%; transform: translateX(-50%); z-index: 1; }
+.hoops-touchpad span { position: absolute; bottom: 5%; left: 50%; transform: translateX(-50%); font-size: 1.4rem; line-height: 1; color: #b7dae4; }
+.hoops-controls h3 { margin: 0; font-size: 1.05rem; }
+.hoops-controls p,.game-preview-copy .hoops-rules { color: #dbd4e3; font-size: .87rem; line-height: 1.55; }
+.hoops-controls p { margin: 5px 0 10px; }
+.hoops-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 12px; }
+.hoops-actions button { min-height: 40px; border-radius: 6px; padding: 5px 11px; font: inherit; font-size: .83rem; cursor: pointer; }
+.hoops-actions [data-shot] { background: #ffbe83; color: #332419; border: 0; font-weight: 700; }
+.hoops-actions [data-shot]:disabled { opacity: .65; cursor: default; }
+.hoops-actions [data-restart] { background: transparent; border: 0; padding-inline: 0; color: #ded6e6; text-decoration: underline; text-underline-offset: 3px; }
+.game-preview-copy .hoops-rules { margin-top: 14px; border-inline-start: 2px solid #ffa86d; padding-inline-start: 12px; }
+@media (max-width: 720px) {
+  .game-preview-layout:has(#basketball-guide:not([hidden])) { display: flex; flex-direction: column; align-items: stretch; }
+  .game-preview-layout:has(#basketball-guide:not([hidden])) .game-preview-copy { display: contents; }
+  .game-preview-layout:has(#basketball-guide:not([hidden])) .game-preview-copy > * { margin: 0 16px 10px; }
+  .game-preview-layout:has(#basketball-guide:not([hidden])) .game-preview-copy .eyebrow { display: none; }
+  .game-preview-layout:has(#basketball-guide:not([hidden])) #game-preview-title { order: -2; margin-top: 12px; font-size: 1.55rem; }
+  .game-preview-layout:has(#basketball-guide:not([hidden])) #game-preview-description { order: -1; }
+  .game-preview-layout:has(#basketball-guide:not([hidden])) #game-preview-interest { align-self: flex-start; margin-bottom: 18px; }
+  .hoops-guide { margin: 0 12px 16px; }
+}
+.hoops-power { width: 82%; padding-block: 1px 4px; display: flex; align-items: center; gap: 3px; font-size: .55rem; white-space: nowrap; color: #e0d8df; }
+.hoops-power i { flex: 1; min-width: 12px; height: 4px; overflow: hidden; border-radius: 4px; background: #646170; }
+.hoops-power b { display: block; width: 100%; height: 100%; background: #ffa75e; transform: scaleX(0); transform-origin: left; }
+[dir=rtl] .hoops-power b { transform-origin: right; }

@@ -11,16 +11,20 @@
   });
   const modal = document.querySelector('#game-preview');
   const guide = document.querySelector('#pickleball-guide');
+  const basketball = document.querySelector('#basketball-guide');
+  const rules = document.querySelector('#basketball-rules');
   let selected = null;
   document.querySelectorAll('[data-game-preview]').forEach(button => button.addEventListener('click', () => {
     selected = button;
     const picture = document.querySelector('#game-preview-image');
     const showCourt = button.dataset.gamePreview === 'pickleball';
     guide.hidden = !showCourt;
-    picture.hidden = showCourt;
+    basketball.hidden = button.dataset.gamePreview !== 'basketball';
+    rules.hidden = basketball.hidden;
+    picture.hidden = showCourt || !basketball.hidden;
     if (showCourt) {
       guide.querySelector('input').checked = true;
-    } else {
+    } else if (!picture.hidden) {
       picture.src = button.querySelector('img').getAttribute('src');
       picture.alt = button.dataset.title;
     }
