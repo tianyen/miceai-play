@@ -10,23 +10,24 @@
     more.textContent = open ? (en ? 'Show fewer games −' : '收合更多遊戲 −') : (en ? 'Want more? Explore more games ＋' : '想看更多，點開會展開 ＋');
   });
   const modal = document.querySelector('#game-preview');
-  const guide = document.querySelector('#pickleball-guide');
-  const basketball = document.querySelector('#basketball-guide');
-  const photo = document.querySelector('#photo-guide');
+  const showcases = {
+    pickleball: document.querySelector('#pickleball-guide'),
+    basketball: document.querySelector('#basketball-guide'),
+    photo: document.querySelector('#photo-guide'),
+    lucky: document.querySelector('#wheel-guide')
+  };
   const rules = document.querySelector('#basketball-rules');
   let selected = null;
   document.querySelectorAll('[data-game-preview]').forEach(button => button.addEventListener('click', () => {
     selected = button;
     const picture = document.querySelector('#game-preview-image');
-    const showCourt = button.dataset.gamePreview === 'pickleball';
-    guide.hidden = !showCourt;
-    basketball.hidden = button.dataset.gamePreview !== 'basketball';
-    rules.hidden = basketball.hidden;
-    photo.hidden = button.dataset.gamePreview !== 'photo';
-    picture.hidden = showCourt || !basketball.hidden || !photo.hidden;
-    if (showCourt) {
-      guide.querySelector('input').checked = true;
-    } else if (!picture.hidden) {
+    const showcase = showcases[button.dataset.gamePreview];
+    Object.values(showcases).forEach(panel => { panel.hidden = panel !== showcase; });
+    rules.hidden = showcase !== showcases.basketball;
+    picture.hidden = Boolean(showcase);
+    if (showcase === showcases.pickleball) {
+      showcase.querySelector('input').checked = true;
+    } else if (!showcase) {
       picture.src = button.querySelector('img').getAttribute('src');
       picture.alt = button.dataset.title;
     }
