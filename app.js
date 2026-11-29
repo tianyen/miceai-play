@@ -10,21 +10,26 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navigation.classLis
 function goTo(id){$(id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
 function wireTabs(selector, callback){const tabs=$$(selector);function select(tab){tabs.forEach(x=>{x.setAttribute('aria-selected',String(x===tab));x.tabIndex=x===tab?0:-1});callback(tab)}tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>select(tab));tab.addEventListener('keydown',e=>{let n;if(e.key==='ArrowRight')n=(i+1)%tabs.length;if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;if(e.key==='Home')n=0;if(e.key==='End')n=tabs.length-1;if(n!==undefined){e.preventDefault();select(tabs[n]);tabs[n].focus()}})});return select}
 const sceneData={
-brand:{title:['讓品牌故事，','有一個好玩的入口。'],description:'答對新品問題，領券到門市試用。',image:'cocreation.webp'},
-corporate:{title:['一起投入，','就是最好的開場。'],description:'用團隊問答暖場，完成挑戰後一起領獎。',image:'multiplayer.webp'},
-expo:{title:['展區裡的好奇，','有下一段對話。'],description:'用展區任務帶觀眾認識產品，再邀請預約示範。',image:'cocreation.webp'},
-retail:{title:['從一份驚喜，','開始探索商場。'],description:'在指定時段發券，讓顧客找到可用優惠的櫃位。',image:'multiplayer.webp'}
+brand:{title:'從品牌問答到櫃位試飲',description:'設計一道關於口味的問答，答完就能領試飲券。券上標明兌換櫃位，讓品牌人員接著介紹同款商品。',image:'cocreation.webp'},
+corporate:{title:'把經銷商的興趣接到業務洽談',description:'在經銷商大會用團隊問答介紹新品系列。散場前讓夥伴選擇想代理的品項，預約和業務一對一洽談。',image:'multiplayer.webp'},
+expo:{title:'讓展位訪客預約產品示範',description:'讓買家在展位挑戰中選出最想解決的問題。完成後，用體驗券把他帶到對應產品的示範預約頁。',image:'cocreation.webp'},
+retail:{title:'從中庭遊戲帶客進店',description:'在中庭玩轉盤，抽到哪家店的優惠，就看得到樓層與使用條件。讓中庭的人潮有理由走進參與店家。',image:'multiplayer.webp'}
 };
-wireTabs('.scene-tabs [role=tab]',tab=>{const s=sceneData[tab.dataset.scene];$('#scene-panel').setAttribute('aria-labelledby',tab.id);$('#scene-title').replaceChildren(document.createTextNode(s.title[0]),document.createElement('br'),document.createTextNode(s.title[1]));$('#scene-description').textContent=s.description;$('#scene-image').src='assets/'+s.image;$('#scene-image').alt=tab.textContent+'數位互動情境示意'});
-const destinationData={store:['門市體驗券','點券查看可使用的門市和兌換方式。'],buy:['購票優惠券','點券前往售票頁，查看場次並購票。'],reserve:['產品試用邀請','點券選時段，預約產品試用或服務諮詢。']};
+wireTabs('.scene-tabs [role=tab]',tab=>{const s=sceneData[tab.dataset.scene];$('#scene-panel').setAttribute('aria-labelledby',tab.id);$('#scene-title').textContent=s.title;$('#scene-description').textContent=s.description;$('#scene-image').src='assets/'+s.image;$('#scene-image').alt=tab.textContent+'數位互動情境示意'});
+$('#scene-proposal').addEventListener('click', () => {
+  const scenario = $('.scene-tabs [aria-selected="true"]').textContent;
+  const outcome = $('#scene-title').textContent;
+  document.dispatchEvent(new CustomEvent('proposal-interest', {detail: {note: scenario + ' — ' + outcome}}));
+});
+const destinationData={store:['門市體驗券','把適用櫃位和兌換方式放在券上，讓店員接得住從活動來的客人。'],buy:['購票優惠券','從優惠券直接開啟指定場次的售票頁，讓想參加的人選票結帳。'],reserve:['產品試用邀請','把有興趣的買家帶到預約頁，讓他選擇試用或洽談時段，交給業務接手。']};
 wireTabs('.destination-tabs [role=tab]',tab=>{const p=$('#destination-panel'), d=destinationData[tab.dataset.destination];p.setAttribute('aria-labelledby',tab.id);$('h3',p).textContent=d[0];$('p',p).textContent=d[1]});
 $$('[data-filter]').forEach(button=>button.addEventListener('click',()=>{$$('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===button)));$$('.game-list article').forEach(x=>x.hidden=button.dataset.filter!=='all'&&x.dataset.category!==button.dataset.filter)}));
 const journeyDialog=$('#journey-dialog');let journeyStep=0;
 const journeyData=[
- {eyebrow:'01 / OPEN YOUR DROP',title:'一份專屬驚喜，等你開啟。',text:'想像剛完成品牌任務，活動入口出現一份限定體驗好禮。',image:'airdrop-product.webp',detail:['品牌任務完成禮','示範內容：品牌體驗資格','領取條件：完成本次互動示範'],action:'開啟數位空投'},
- {eyebrow:'02 / CLAIM YOUR PASS',title:'這份體驗，為你的參與而來。',text:'領取前，先看清楚能獲得什麼，以及使用時需要注意的條件。',image:'ticket-product.webp',detail:['PLAY PASS｜品牌體驗券','內容：品牌體驗預約資格（示意）','使用說明：本券僅供展示，無兌換效力'],action:'領取示範票券'},
- {eyebrow:'03 / YOUR NEXT DESTINATION',title:'已領取示範票券。下一站呢？',text:'在正式活動中，這裡可以連到品牌指定的門市、購票或預約入口。',image:'ticket-product.webp',detail:['下一步：預約品牌體驗','查看服務內容與適用條件','此處將前往預約情境說明，不建立真實預約'],action:'查看預約情境'},
- {eyebrow:'04 / CONNECT TO YOUR BRAND',title:'把活動的相遇，接到下一次體驗。',text:'這是預約入口的情境示範。正式合作時，可依需求規劃連結品牌的預約頁或其他指定入口。',image:'ticket-product.webp',detail:['一起規劃你的下一站','門市體驗 / 活動購票 / 品牌洽談','串接方式、票券核銷及資料需求需另行確認'],action:'討論我的票券導流'}
+ {eyebrow:'01 / OPEN YOUR DROP',title:'完成品牌問答，解鎖試用券',text:'假設你剛在展位答完產品問題。現在打開手機上的空投，看看這款產品可以怎麼試用。',image:'airdrop-product.webp',detail:['品牌任務完成禮','示範內容：品牌體驗資格','領取條件：完成本次互動示範'],action:'開啟數位空投'},
+ {eyebrow:'02 / CLAIM YOUR PASS',title:'領取產品試用券',text:'這張券提供一次產品試用的預約資格。先看使用條件，再把券領到手機。',image:'ticket-product.webp',detail:['PLAY PASS｜品牌體驗券','內容：品牌體驗預約資格（示意）','使用說明：本券僅供展示，無兌換效力'],action:'領取示範票券'},
+ {eyebrow:'03 / YOUR NEXT DESTINATION',title:'從券面進入預約頁',text:'本例把試用券接到預約入口。玩家從同一張券就能找到下一步。',image:'ticket-product.webp',detail:['下一步：預約品牌體驗','查看服務內容與適用條件','此處將前往預約情境說明，不建立真實預約'],action:'查看預約情境'},
+ {eyebrow:'04 / CONNECT TO YOUR BRAND',title:'把試用預約交給品牌團隊',text:'正式活動可連到品牌的預約系統，由團隊確認時段並接待顧客。若要評估成效，規劃時就約定如何對照票券與完成預約的紀錄。',image:'ticket-product.webp',detail:['規劃你的票券去向','門市體驗 / 活動購票 / 品牌洽談','串接方式、票券核銷及資料需求需另行確認'],action:'討論我的票券導流'}
 ];
 function renderJourney(){const d=journeyData[journeyStep];$('#journey-step').textContent=d.eyebrow;$('#journey-title').textContent=d.title;$('#journey-description').textContent=d.text;$('#journey-image').src='assets/'+d.image;$('#journey-image').alt=journeyStep===0?'數位空投領取產品示意':'數位票券導流產品示意';$('#journey-detail').replaceChildren(...d.detail.map((t,i)=>{const e=document.createElement(i===0?'strong':'p');e.textContent=t;return e}));$('#journey-next').textContent=d.action;}
 function openJourney(n){journeyStep=n;renderJourney();journeyDialog.showModal();document.body.classList.add('dialog-open');}
