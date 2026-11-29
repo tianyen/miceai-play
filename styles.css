@@ -624,3 +624,25 @@ html[dir=rtl] .journey-map li:not(:last-child)::after { transform: translate(15%
   .hoops-touchpad { height: 70px; }
   .race-scoreboard { min-height: 46px; padding-block: 3px; }
 }
+
+.section-intro {
+  max-inline-size: 62ch;
+  margin: 14px 0 0;
+  color: #d6cedc;
+  line-height: 1.65;
+}
+.outcome-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 4vw, 60px);
+  margin: 0;
+}
+.outcome-list > div {
+  padding-block-start: 16px;
+  border-block-start: 2px solid var(--mint);
+}
+.outcome-list dt { font-weight: 600; font-size: clamp(19px, 1.8vw, 27px); line-height: 1.35; }
+.outcome-list dd { margin: 9px 0 0; line-height: 1.65; color: #d6cedc; }
+@media (max-width: 700px) {
+  .outcome-list { grid-template-columns: 1fr; }
+}

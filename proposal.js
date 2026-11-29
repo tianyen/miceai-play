@@ -10,7 +10,7 @@
   const options = {
     identity: [['agency','活動／公關／會展公司','Event / PR / exhibition agency'],['host','企業主辦方','Corporate organizer'],['brand','品牌行銷團隊','Brand marketing team'],['venue','展覽／場域經營者','Exhibition / venue operator'],['other','其他','Other']],
     event: [['annual','尾牙春酒','Annual celebration'],['dinner','晚宴','Gala dinner'],['award','頒獎','Awards ceremony'],['launch','品牌發表','Brand launch'],['expo','展覽商展','Exhibition / trade show'],['retail','商場行銷','Retail campaign'],['other','其他','Other']],
-    goal: [['atmosphere','炒熱氣氛','Energize the audience'],['awareness','品牌曝光','Build brand awareness'],['engagement','互動參與','Encourage participation'],['leads','導流與名單蒐集','Drive traffic and collect leads'],['membership','會員經營','Engage members'],['other','其他','Other']],
+    goal: [['redemption','到店兌換','In-store redemption'],['appointment','產品試用或業務預約','Product trials or sales appointments'],['sales','購票或商品成交','Ticket or product sales'],['atmosphere','炒熱氣氛','Energize the audience'],['awareness','品牌曝光','Build brand awareness'],['engagement','互動參與','Encourage participation'],['leads','導流與名單蒐集','Drive traffic and collect leads'],['membership','會員經營','Engage members'],['other','其他','Other']],
     modules: [['quiz','問答','Quiz'],['vote','即時投票','Live polling'],['team','團隊競賽','Team challenge'],['rewards','數位獎勵／空投','Digital rewards / airdrops'],['tickets','票券導流','Ticket conversion'],['recommend','由 AI 推薦','Let AI recommend']],
     budget: [['unknown','尚未確認','Not decided'],['under50','未滿 5 萬','Under 50,000'],['50to100','5 萬–未滿 10 萬','50,000–under 100,000'],['100to200','10 萬–未滿 20 萬','100,000–under 200,000'],['200to400','20 萬–未滿 40 萬','200,000–under 400,000'],['400plus','40 萬以上','400,000 or more']]
   };
