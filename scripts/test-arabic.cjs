@@ -15,7 +15,7 @@ const assert=require('node:assert/strict');
  }
  await page.locator('#game-more').click();assert.equal(await page.locator('.game-tile:visible').count(),6);assert((await page.locator('#game-more').textContent()).includes('أقل'));
  await page.locator('[data-game-preview=darts]').click();assert((await page.locator('#game-preview-title').textContent()).includes('السهام'));await page.keyboard.press('Escape');
- await page.locator('[data-scene=corporate]').click();assert((await page.locator('#scene-title').textContent()).includes('مشترك'));
+ await page.locator('[data-scene=corporate]').click();assert((await page.locator('#scene-title').textContent()).includes('الموزّعين'));
  await page.locator('[data-destination=buy]').click();assert((await page.locator('#destination-panel').textContent()).includes('التذاكر'));
  assert.equal(await page.locator('#playground, [data-demo], a[href="#playground"]').count(),0);
  await page.locator('[data-game-preview=pickleball]').click();
@@ -23,7 +23,7 @@ const assert=require('node:assert/strict');
  await guide.getByRole('button',{name:'اضرب نحو اليسار'}).click();
  assert.equal(await guide.locator('.pb-direction span').innerText(),'اليسار');
  await page.keyboard.press('Escape');
- await page.locator('[data-journey="0"]').first().click();assert((await page.locator('#journey-title').textContent()).includes('مفاجأة'));await page.locator('#journey-next').click();assert((await page.locator('#journey-title').textContent()).includes('تجربة'));await page.keyboard.press('Escape');
+ await page.locator('[data-journey="0"]').first().click();assert((await page.locator('#journey-title').textContent()).includes('مسابقة العلامة'));await page.locator('#journey-next').click();assert((await page.locator('#journey-title').textContent()).includes('تجربة'));await page.keyboard.press('Escape');
  await page.locator('[name=identity]').selectOption('agency');await page.locator('#proposal-next').click();
  for(const [key,val] of Object.entries({event:'expo',goal:'engagement',budget:'unknown'}))await page.locator('[name='+key+']').selectOption(val);
  for(const [key,val] of Object.entries({date:'2027-02',venue:'دبي',people:'100'}))await page.locator('[name='+key+']').fill(val);
