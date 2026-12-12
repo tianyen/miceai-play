@@ -722,3 +722,37 @@ Hand the trial booking to your team	أحِل حجز التجربة إلى فري
 At a live event, your booking system can pass the chosen time to the team hosting the trial. Agree in advance on how to match vouchers to confirmed bookings.	في الفعالية الفعلية يمكن لنظام الحجز أن يرسل الموعد المختار إلى الفريق الذي سيستقبل الزائر. اتفق مسبقًا على طريقة مطابقة القسائم بالحجوزات المؤكدة.
 Choose where your vouchers lead	اختر وجهة قسائمك
 Plan an event like this	خطّط لفعالية بهذا الأسلوب
+Where do visitors drop off before purchase?	في أي مرحلة يغادر الزوّار قبل الشراء؟
+From the booth to the checkout, the AI backend compares available data across five touchpoints. Explore each one to see what your team could test next.	من جناح العرض إلى نقطة البيع، يقارن نظام الذكاء الاصطناعي البيانات المتاحة عبر خمس محطات. استكشف كل محطة لترى ما يمكن لفريقك اختباره في الفعالية المقبلة.
+Illustrated route through five event stations, from the first stop at the booth to a purchase at a partner store.	رسم يوضّح مسار الزائر عبر خمس محطات، من التوقف عند جناح العرض إلى الشراء في متجر مشارك.
+Data collected	البيانات المجمّعة
+What AI compares	ما يقارنه الذكاء الاصطناعي
+What to test	ما يمكن اختباره
+Attract attention	جذب الانتباه
+Where venue counts are available, record passers-by, stops and the visual shown in each time slot.	عند توفّر إحصاءات الموقع، سجّل عدد المارّة والمتوقفين والمحتوى المعروض في كل فترة.
+Compare the share of passers-by who stop for each visual.	قارن نسبة المارّة الذين يتوقفون أمام كل عرض.
+Try a different opening visual during comparable time slots.	جرّب عرضاً افتتاحياً مختلفاً في فترات متشابهة وقارن نسبة التوقف.
+Scan and opt in	مسح الرمز والموافقة على التسجيل
+Count QR scans, sign-up starts and completed opt-ins.	احسب مرات مسح الرمز وبدء التسجيل وإتمامه بالموافقة.
+Compare how many scans lead to a form start and how many starts lead to an opt-in.	قارن نسبة من بدؤوا التسجيل بعد مسح الرمز بنسبة من أتمّوه بعد البدء.
+Test a clearer invitation if few people start, or a shorter form if few finish.	جرّب دعوة أوضح إذا قلّ عدد من يبدؤون التسجيل، أو نموذجاً أقصر إذا قلّ عدد من يكملونه.
+Play the game	المشاركة في اللعبة
+Record game starts, the last step reached and completions.	سجّل مرات بدء اللعبة وآخر مرحلة وصل إليها اللاعبون وعدد مرات إكمالها.
+Identify the step where the most players leave.	حدّد المرحلة التي يغادر عندها أكبر عدد من اللاعبين.
+Simplify that step and compare completion rates.	بسّط تعليمات تلك المرحلة وقارن معدلات الإكمال.
+Claim and redeem a reward	استلام المكافأة واستخدامها
+Count offers issued and codes redeemed for each reward.	احسب عدد القسائم الصادرة والمستخدمة لكل مكافأة.
+Compare redemption rates to spot popular offers that go unused.	قارن معدلات استخدام القسائم لمعرفة أي العروض يكثر توزيعها ويقلّ استخدامها.
+Try a different reward or make the redemption location clearer on the voucher.	جرّب مكافأة أخرى أو وضّح مكان الاستبدال على القسيمة.
+Visit the store and buy	زيارة المتجر والشراء
+Count confirmed bookings separately from paid orders and purchase values linked to a voucher.	احسب الحجوزات المؤكدة بشكل مستقل عن الطلبات المدفوعة وقيم المشتريات المرتبطة بقسيمة.
+Compare linked sales, average order value and sales per voucher issued across offers.	قارن بين العروض بحسب المبيعات المرتبطة بالقسائم ومتوسط قيمة الطلب والمبيعات لكل قسيمة صادرة.
+Test the offer with higher linked sales per voucher at the next event.	في الفعالية التالية، اختبر العرض الذي حقّق مبيعات مرتبطة أعلى لكل قسيمة صادرة.
+Test one change at a time	اختبر تغييراً واحداً في كل مرة
+Compare completion, redemption or linked sales against a baseline or control group. Agree on tracking and consent before launch. Sales analysis requires partner-store transactions linked to voucher codes.	قارن معدلات الإكمال أو استخدام القسائم أو المبيعات المرتبطة بها مع خط أساس أو مجموعة ضابطة. اتفق على نطاق التتبّع وآلية الموافقة قبل الإطلاق. يتطلّب تحليل المبيعات سجلات معاملات من المتجر الشريك مرتبطة برموز القسائم.
+Explore the five touchpoints	استكشف محطات القياس الخمس
+<span class="station-short" aria-hidden="true">Stop</span>	<span class="station-short" aria-hidden="true">التوقّف</span>
+<span class="station-short" aria-hidden="true">Opt in</span>	<span class="station-short" aria-hidden="true">التسجيل</span>
+<span class="station-short" aria-hidden="true">Play</span>	<span class="station-short" aria-hidden="true">اللعب</span>
+<span class="station-short" aria-hidden="true">Redeem</span>	<span class="station-short" aria-hidden="true">الاستبدال</span>
+<span class="station-short" aria-hidden="true">Buy in store</span>	<span class="station-short" aria-hidden="true">الشراء في المتجر</span>

@@ -667,3 +667,37 @@ miceAI PLAY 互動體驗 驅動銷售	miceAI PLAY Turn PLAY Into SALES
 正式活動可連到品牌的預約系統，由團隊確認時段並接待顧客。若要評估成效，規劃時就約定如何對照票券與完成預約的紀錄。	At a live event, your booking system can pass the chosen time to the team hosting the trial. Agree in advance on how to match vouchers to confirmed bookings.
 規劃你的票券去向	Choose where your vouchers lead
 用這個情境規劃活動	Plan an event like this
+訪客在哪一步離開，又在哪一步購買？	Where do visitors drop off before purchase?
+從展位前駐足到門市結帳，AI 後台彙整五個站點可取得的數據，讓品牌團隊找出下一場活動值得先改的一步。	From the booth to the checkout, the AI backend compares available data across five touchpoints. Explore each one to see what your team could test next.
+活動旅程示意圖，串起五個站點：吸引駐足、掃碼加入、參與遊戲、領取優惠、到店消費。	Illustrated route through five event stations, from the first stop at the booth to a purchase at a partner store.
+收集的數據	Data collected
+AI 如何分析	What AI compares
+品牌可以測試	What to test
+吸引駐足	Attract attention
+場地方可提供時，按時段記錄經過與停下的人次，以及當時展示的畫面。	Where venue counts are available, record passers-by, stops and the visual shown in each time slot.
+比較不同畫面吸引路人停下來的比例。	Compare the share of passers-by who stop for each visual.
+在相近時段更換開場畫面，再比較駐足率。	Try a different opening visual during comparable time slots.
+掃碼與同意加入	Scan and opt in
+記錄掃碼、開始填表和同意完成登記的次數。	Count QR scans, sign-up starts and completed opt-ins.
+比較從掃碼到填表、從填表到完成登記的比例。	Compare how many scans lead to a form start and how many starts lead to an opt-in.
+掃碼後少人填表，可改寫邀請語；若填到一半離開，可精簡欄位。	Test a clearer invitation if few people start, or a shorter form if few finish.
+參與遊戲	Play the game
+記錄開始遊戲、最後到達的關卡與完成挑戰的次數。	Record game starts, the last step reached and completions.
+按關卡比較流失人次，找出最多玩家離開的一步。	Identify the step where the most players leave.
+簡化該關的規則，觀察完成率是否提升。	Simplify that step and compare completion rates.
+領券與兌換	Claim and redeem a reward
+依優惠種類記錄發券數與實際核銷數。	Count offers issued and codes redeemed for each reward.
+比較各種優惠的核銷率，找出發得多卻少人使用的券。	Compare redemption rates to spot popular offers that go unused.
+測試不同獎勵，或在券面標清楚兌換地點。	Try a different reward or make the redemption location clearer on the voucher.
+到店與購買	Visit the store and buy
+依可取得的資料分開記錄已確認預約，以及能以券碼連結的已付款訂單與金額。	Count confirmed bookings separately from paid orders and purchase values linked to a voucher.
+依優惠比較可連結的銷售額、平均客單價與每張發出券帶來的銷售額。	Compare linked sales, average order value and sales per voucher issued across offers.
+下一場優先測試每張發出券帶來較高銷售額的優惠。	Test the offer with higher linked sales per voucher at the next event.
+一次調整一個環節	Test one change at a time
+和原先成效或對照組比較完成率、核銷率或可連結的銷售額。活動前先確認資料範圍與同意方式；銷售分析需由合作門市提供可對應券碼的交易紀錄。	Compare completion, redemption or linked sales against a baseline or control group. Agree on tracking and consent before launch. Sales analysis requires partner-store transactions linked to voucher codes.
+查看五站活動成效	Explore the five touchpoints
+<span class="station-short" aria-hidden="true">駐足</span>	<span class="station-short" aria-hidden="true">Stop</span>
+<span class="station-short" aria-hidden="true">掃碼加入</span>	<span class="station-short" aria-hidden="true">Opt in</span>
+<span class="station-short" aria-hidden="true">玩遊戲</span>	<span class="station-short" aria-hidden="true">Play</span>
+<span class="station-short" aria-hidden="true">兌換優惠</span>	<span class="station-short" aria-hidden="true">Redeem</span>
+<span class="station-short" aria-hidden="true">到店購買</span>	<span class="station-short" aria-hidden="true">Buy in store</span>
