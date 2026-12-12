@@ -6,7 +6,7 @@
 <meta property="og:title" content="miceAI PLAY 互動體驗 驅動銷售"><meta property="og:description" content="用遊戲吸引觀眾走進展位，再用一張券，邀請他們到店消費、購票或預約試用。"><meta property="og:type" content="website">
 <link rel="alternate" hreflang="zh-Hant" href="index.html"><link rel="alternate" hreflang="en" href="en.html"><link rel="alternate" hreflang="ar" href="ar.html">
 <title>miceAI PLAY 互動體驗 驅動銷售</title>
-<link rel="stylesheet" href="styles.css?v=conversion-v1"><script src="app.js?v=conversion-v1" defer></script>
+<link rel="stylesheet" href="styles.css?v=station-labels-1"><script src="app.js?v=station-labels-1" defer></script>
 <script src="proposal-config.js?v=service-mail-v1" defer></script><script src="proposal.js?v=conversion-v1" defer></script>
 </head>
 <body>
@@ -48,6 +48,7 @@
     </li>
   </ol>
   <a class="text-link" href="#games">試玩展位互動遊戲 <span aria-hidden="true">↗</span></a>
+  <a class="text-link measure-jump" href="#outcomes">查看五站活動成效 <span aria-hidden="true">↓</span></a>
 </section>
 <section class="section games" id="games" aria-labelledby="games-title">
 <div class="brief-heading"><h2 id="games-title">用哪款遊戲吸引你的客群</h2><p class="section-intro">想讓人駐足，選一眼就懂的競賽；想讓人走到櫃位，可以把獎品設計成試飲、試用或折抵券。</p></div>
@@ -72,13 +73,24 @@
 
 <section class="section spaces" id="spaces" aria-labelledby="spaces-title"><div class="brief-heading"><h2 id="spaces-title">不同活動，怎麼接到生意</h2></div><div class="scene-tabs" role="tablist" aria-label="應用情境"><button id="tab-brand" role="tab" aria-selected="true" aria-controls="scene-panel" data-scene="brand">品牌快閃</button><button id="tab-corporate" role="tab" aria-selected="false" tabindex="-1" aria-controls="scene-panel" data-scene="corporate">企業活動</button><button id="tab-expo" role="tab" aria-selected="false" tabindex="-1" aria-controls="scene-panel" data-scene="expo">展覽會議</button><button id="tab-retail" role="tab" aria-selected="false" tabindex="-1" aria-controls="scene-panel" data-scene="retail">商場活動</button></div><div class="scene-panel" role="tabpanel" id="scene-panel" aria-labelledby="tab-brand" tabindex="0"><div class="scene-visual"><img id="scene-image" src="assets/cocreation.webp" loading="lazy" alt="品牌活動數位共創情境示意" width="1536" height="1024"><small>AI 活動情境示意</small></div><div class="scene-copy"><h3 id="scene-title">從品牌問答到櫃位試飲</h3><p id="scene-description">設計一道關於口味的問答，答完就能領試飲券。券上標明兌換櫃位，讓品牌人員接著介紹同款商品。</p><a class="text-link" id="scene-proposal" href="#contact">用這個情境規劃活動 <span aria-hidden="true">↗</span></a></div></div></section>
 <section class="section outcomes" id="outcomes" aria-labelledby="outcomes-title">
-  <div class="brief-heading"><h2 id="outcomes-title">活動帶來多少預約與購買</h2></div>
-  <dl class="outcome-list">
-    <div><dt>有多少人願意參與</dt><dd>看有多少人開始遊戲、多少人完成挑戰。比較兩個數字，可以找出玩法或現場引導需要調整的地方。</dd></div>
-    <div><dt>哪張券把人帶到櫃位</dt><dd>用每種券的領取數和核銷數，看哪份優惠有人想要，也有人真的拿去用。</dd></div>
-    <div><dt>哪些行動成了生意</dt><dd>預約看完成預約的紀錄，銷售看已付款的訂單。若能以票券連回訂單，就能辨認哪份優惠帶來購買。</dd></div>
-  </dl>
-  <p class="section-note">活動前一起確認可取得哪些遊戲、核銷、預約與收銀紀錄，再決定這場活動能衡量到哪一步。</p>
+  <div class="brief-heading"><h2 id="outcomes-title">訪客在哪一步離開，又在哪一步購買？</h2><p class="section-intro">從展位前駐足到門市結帳，AI 後台彙整五個站點可取得的數據，讓品牌團隊找出下一場活動值得先改的一步。</p></div>
+  <div class="measure-layout">
+    <div class="measure-map"><img src="assets/campaign-journey.webp" width="1400" height="1070" loading="lazy" alt="活動旅程示意圖，串起五個站點：吸引駐足、掃碼加入、參與遊戲、領取優惠、到店消費。">
+      <a class="station-label" href="#station-01"><b>01</b><span class="station-full">吸引駐足</span><span class="station-short" aria-hidden="true">駐足</span></a>
+      <a class="station-label" href="#station-02"><b>02</b><span class="station-full">掃碼與同意加入</span><span class="station-short" aria-hidden="true">掃碼加入</span></a>
+      <a class="station-label" href="#station-03"><b>03</b><span class="station-full">參與遊戲</span><span class="station-short" aria-hidden="true">玩遊戲</span></a>
+      <a class="station-label" href="#station-04"><b>04</b><span class="station-full">領券與兌換</span><span class="station-short" aria-hidden="true">兌換優惠</span></a>
+      <a class="station-label" href="#station-05"><b>05</b><span class="station-full">到店與購買</span><span class="station-short" aria-hidden="true">到店購買</span></a>
+    </div>
+    <div class="measure-steps">
+      <details id="station-01" class="measure-step" name="campaign-touchpoint" open><summary><span class="measure-num" aria-hidden="true">01</span><strong>吸引駐足</strong><span class="measure-toggle" aria-hidden="true"></span></summary><dl><div><dt>收集的數據</dt><dd>場地方可提供時，按時段記錄經過與停下的人次，以及當時展示的畫面。</dd></div><div><dt>AI 如何分析</dt><dd>比較不同畫面吸引路人停下來的比例。</dd></div><div><dt>品牌可以測試</dt><dd>在相近時段更換開場畫面，再比較駐足率。</dd></div></dl></details>
+      <details id="station-02" class="measure-step" name="campaign-touchpoint"><summary><span class="measure-num" aria-hidden="true">02</span><strong>掃碼與同意加入</strong><span class="measure-toggle" aria-hidden="true"></span></summary><dl><div><dt>收集的數據</dt><dd>記錄掃碼、開始填表和同意完成登記的次數。</dd></div><div><dt>AI 如何分析</dt><dd>比較從掃碼到填表、從填表到完成登記的比例。</dd></div><div><dt>品牌可以測試</dt><dd>掃碼後少人填表，可改寫邀請語；若填到一半離開，可精簡欄位。</dd></div></dl></details>
+      <details id="station-03" class="measure-step" name="campaign-touchpoint"><summary><span class="measure-num" aria-hidden="true">03</span><strong>參與遊戲</strong><span class="measure-toggle" aria-hidden="true"></span></summary><dl><div><dt>收集的數據</dt><dd>記錄開始遊戲、最後到達的關卡與完成挑戰的次數。</dd></div><div><dt>AI 如何分析</dt><dd>按關卡比較流失人次，找出最多玩家離開的一步。</dd></div><div><dt>品牌可以測試</dt><dd>簡化該關的規則，觀察完成率是否提升。</dd></div></dl></details>
+      <details id="station-04" class="measure-step" name="campaign-touchpoint"><summary><span class="measure-num" aria-hidden="true">04</span><strong>領券與兌換</strong><span class="measure-toggle" aria-hidden="true"></span></summary><dl><div><dt>收集的數據</dt><dd>依優惠種類記錄發券數與實際核銷數。</dd></div><div><dt>AI 如何分析</dt><dd>比較各種優惠的核銷率，找出發得多卻少人使用的券。</dd></div><div><dt>品牌可以測試</dt><dd>測試不同獎勵，或在券面標清楚兌換地點。</dd></div></dl></details>
+      <details id="station-05" class="measure-step" name="campaign-touchpoint"><summary><span class="measure-num" aria-hidden="true">05</span><strong>到店與購買</strong><span class="measure-toggle" aria-hidden="true"></span></summary><dl><div><dt>收集的數據</dt><dd>依可取得的資料分開記錄已確認預約，以及能以券碼連結的已付款訂單與金額。</dd></div><div><dt>AI 如何分析</dt><dd>依優惠比較可連結的銷售額、平均客單價與每張發出券帶來的銷售額。</dd></div><div><dt>品牌可以測試</dt><dd>下一場優先測試每張發出券帶來較高銷售額的優惠。</dd></div></dl></details>
+    </div>
+  </div>
+  <aside class="measure-test"><h3>一次調整一個環節</h3><p>和原先成效或對照組比較完成率、核銷率或可連結的銷售額。活動前先確認資料範圍與同意方式；銷售分析需由合作門市提供可對應券碼的交易紀錄。</p></aside>
 </section>
 <section class="section workflow" id="workflow" aria-labelledby="workflow-title"><div class="brief-heading"><h2 id="workflow-title">合作流程</h2></div><ol class="steps"><li><span>01</span><h3>確認活動目標</h3><p>先選這場活動最重要的結果，例如新品試用預約或門市訂單。</p></li><li><span>02</span><h3>規劃玩法與獎勵</h3><p>依客群選遊戲，依銷售目標選獎勵、兌換地點和接手團隊。</p></li><li><span>03</span><h3>製作與測試</h3><p>套用品牌素材，從手機開局一路彩排到領券、結帳或預約。</p></li><li><span>04</span><h3>執行與成效檢視</h3><p>現場依分工引導參與和兌換，活動後用約定的紀錄檢視結果。</p></li></ol></section>
 <section class="section faq" id="faq"><div><h2>常見問題</h2></div><div class="faq-list"><details><summary>可以放入品牌視覺與自訂題目嗎？</summary><p>可將品牌識別、活動主題、產品內容與題目納入規劃。具體客製項目、修改次數與交付內容會在提案階段確認。</p></details><details><summary>數位空投可以發放什麼？</summary><p>可討論優惠票券、體驗資格、品牌內容等形式。發放時機、領取條件與入口，會依活動目的及系統配置規劃。</p></details><details><summary>票券能接到哪些地方？</summary><p>可規劃導向門市資訊、活動購票、體驗預約或指定品牌頁面。外部平台串接、票券核銷與追蹤方式，需另行確認。</p></details><details><summary>現場需要什麼設備？支援多少人？</summary><p>依玩法、同時參與人數、裝置與場地網路條件評估。提供活動規模與場地資訊後，可進一步確認可行配置及測試需求。</p></details><details><summary>怎麼報價？需要多少準備時間？</summary><p>依玩法數量、客製內容、票券需求、設備與現場支援範圍評估。可以先提供預計日期、活動目標與現有素材，一起確認時程。</p></details><details><summary>網站上的示範會蒐集個人資料嗎？</summary><p>瀏覽遊戲與票券展示無須填資料。申請提案時，聯絡資料用於評估需求、製作提案與後續聯繫。行銷訂閱可自行選擇。</p></details></div></section>

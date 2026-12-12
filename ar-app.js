@@ -46,3 +46,16 @@ if (location.hash === '#playground') {
 }
 
 $$('.language-switch a').forEach(link=>{link.addEventListener('click',()=>{link.href=link.getAttribute('href').split('#')[0]+location.hash})});
+
+// A map label opens the same measurement detail as its numbered summary.
+for (const label of $$('.station-label')) {
+  label.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const detail = document.getElementById(label.hash.slice(1));
+    if (!detail) return;
+    event.preventDefault();
+    detail.open = true;
+    detail.querySelector('summary').focus({preventScroll: true});
+    detail.scrollIntoView({block: 'nearest', inline: 'nearest'});
+  });
+}
